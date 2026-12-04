@@ -7,33 +7,30 @@ export function CtaSection({ onCreateClick }: { onCreateClick: () => void }) {
   return (
     <section className="py-24">
       <div className="max-w-4xl mx-auto px-6 text-center">
-        <div className="bg-[#191D27] border border-[#292E3A] rounded-2xl p-12 relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FF4655] to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#FF4655]/5 via-transparent to-[#A855F7]/5 pointer-events-none" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#3b3c32] bg-[#22231d] p-8 md:p-12">
           <div className="relative">
-            <div className="text-[11px] font-tactical text-[#FF4655] tracking-widest uppercase mb-4">
-              Ready to Dominate?
+            <div className="mb-4 text-sm font-medium text-[#bac795]">
+              Bring your team to the map
             </div>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-white uppercase tracking-wider mb-4">
-              Plan Smarter.
+            <h2 className="mb-4 font-display text-3xl font-medium text-[#ece8dc] md:text-5xl">
+              Plan the next round.
               <br />
-              Win More.
+              Together.
             </h2>
-            <p className="text-sm text-[#9298A5] mb-8 max-w-lg mx-auto">
-              Your team is waiting. Create your first room and start building
-              strategies that win.
+            <p className="mb-8 max-w-lg mx-auto text-sm text-[#b8b3a5]">
+              Open a room, choose a map, and make the plan visible to everyone.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button
                 onClick={onCreateClick}
-                className="flex items-center gap-2 bg-[#FF4655] hover:bg-[#e03545] text-white font-display font-bold px-8 py-3.5 rounded-lg transition-all hover:shadow-[0_0_30px_rgba(255,70,85,0.5)] cursor-pointer"
+                className="flex cursor-pointer items-center gap-2 rounded-lg bg-[#617143] px-6 py-3 font-display font-medium text-white transition-colors hover:bg-[#52613a]"
               >
                 <Plus className="w-4 h-4" />
-                Create Your Room
+                Create a room
               </button>
               <Link
                 href="/dashboard"
-                className="flex items-center gap-2 border border-[#292E3A] hover:border-[#9298A5] text-[#9298A5] hover:text-white font-display font-semibold px-8 py-3.5 rounded-lg transition-all"
+                className="flex items-center gap-2 rounded-lg border border-[#3b3c32] px-6 py-3 font-display text-[#b8b3a5] transition-colors hover:border-[#525447] hover:text-[#ece8dc]"
               >
                 View Dashboard
                 <ChevronRight className="w-4 h-4" />

@@ -178,25 +178,15 @@ export default function DashboardPage() {
   }, [rooms, search, maps, isLoadingMaps]);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0B0D12]">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.025]"
-        style={{
-          backgroundImage:
-            'linear-gradient(#FF4655 1px, transparent 1px), linear-gradient(90deg, #FF4655 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-      />
-      <div className="pointer-events-none absolute -top-48 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-[#FF4655]/[0.06] blur-[120px]" />
-
-      <header className="relative z-10 border-b border-[#292E3A] bg-[#0B0D12]/80">
+    <main className="min-h-screen bg-[#191a15]">
+      <header className="border-b border-[#3b3c32] bg-[#191a15]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link href="/" aria-label="STRATIX home" className="flex items-center">
             <BrandLogo showTag />
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-display font-semibold text-[#9298A5] transition-colors hover:text-white sm:text-sm"
+            className="inline-flex items-center gap-2 text-xs font-display font-semibold text-[#b8b3a5] transition-colors hover:text-[#ece8dc] sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to home
@@ -205,32 +195,32 @@ export default function DashboardPage() {
       </header>
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
-        <section className="mb-9 flex flex-col justify-between gap-6 border-b border-[#292E3A] pb-8 md:flex-row md:items-end">
+        <section className="mb-9 flex flex-col justify-between gap-6 border-b border-[#3b3c32] pb-8 md:flex-row md:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 text-[10px] font-tactical uppercase tracking-[0.22em] text-[#00F0FF]">
-              <Radio className="h-3.5 w-3.5" />
+            <div className="mb-3 inline-flex items-center gap-2 text-sm text-[#aaa398]">
+              <Radio className="h-4 w-4 text-[#617143]" />
               Live room directory
             </div>
-            <h1 className="font-display text-3xl font-black uppercase tracking-wide text-white sm:text-4xl">
-              Public <span className="text-[#FF4655]">War Rooms</span>
+            <h1 className="font-display text-3xl font-medium text-[#ece8dc] sm:text-4xl">
+              Public rooms
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-[#9298A5]">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#b8b3a5]">
               Find an open strategy session and join the team. Private rooms are never shown here.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex min-w-32 items-center gap-2 rounded-lg border border-[#292E3A] bg-[#141720] px-3 py-2.5">
-              <Globe2 className="h-4 w-4 text-[#00F0FF]" />
-              <span className="font-tactical text-xs text-white">
-                {rooms.length} {rooms.length === 1 ? 'ROOM' : 'ROOMS'}
+            <div className="flex min-w-32 items-center gap-2 rounded-lg border border-[#3b3c32] bg-[#22231d] px-3 py-2.5">
+              <Globe2 className="h-4 w-4 text-[#617143]" />
+              <span className="font-tactical text-xs tabular-nums text-[#ece8dc]">
+                {rooms.length} {rooms.length === 1 ? 'room' : 'rooms'}
               </span>
             </div>
             <button
               type="button"
               onClick={refreshRooms}
               disabled={isRefreshing || isLoading}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#292E3A] bg-[#141720] px-3 py-2.5 text-xs font-display font-semibold text-[#9298A5] transition-colors hover:border-[#9298A5] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#3b3c32] bg-[#22231d] px-3 py-2.5 text-xs font-display font-medium text-[#b8b3a5] transition-colors hover:border-[#525447] hover:text-[#ece8dc] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               Refresh
@@ -241,22 +231,22 @@ export default function DashboardPage() {
         <section aria-label="Public rooms">
           <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-display text-sm font-bold uppercase tracking-widest text-white">
+              <h2 className="font-display text-base font-medium text-[#ece8dc]">
                 Open sessions
               </h2>
-              <p className="mt-1 text-xs text-[#687080]">
+              <p className="mt-1 text-sm text-[#b8b3a5]">
                 Updates live as operators join and rooms change
               </p>
             </div>
             <label className="relative block w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#687080]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#938d7d]" />
               <input
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search rooms, maps, or codes"
                 aria-label="Search public rooms"
-                className="w-full rounded-lg border border-[#292E3A] bg-[#141720] py-2.5 pl-9 pr-3 text-sm text-white outline-none transition-colors placeholder:text-[#687080] focus:border-[#00F0FF]/60"
+                className="w-full rounded-lg border border-[#3b3c32] bg-[#22231d] py-2.5 pl-9 pr-3 text-sm text-[#ece8dc] outline-none transition-colors placeholder:text-[#938d7d] focus:border-[#617143]"
               />
             </label>
           </div>
@@ -264,25 +254,25 @@ export default function DashboardPage() {
           {error && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-3 rounded-lg border border-[#FF4655]/30 bg-[#FF4655]/[0.07] p-4"
+              className="mb-5 flex items-start gap-3 rounded-lg border border-[#a63f31]/25 bg-[#a63f31]/[0.06] p-4"
             >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4655]" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#a63f31]" />
               <div>
-                <p className="text-sm font-semibold text-white">Unable to update the directory</p>
-                <p className="mt-1 text-xs text-[#9298A5]">{error}</p>
+                <p className="text-sm font-semibold text-[#ece8dc]">Unable to update the directory</p>
+                <p className="mt-1 text-xs text-[#b8b3a5]">{error}</p>
               </div>
             </div>
           )}
           {mapError && (
-            <p role="status" className="mb-5 text-xs text-[#9298A5]">
+            <p role="status" className="mb-5 text-xs text-[#b8b3a5]">
               Map names could not be loaded: {mapError}
             </p>
           )}
 
           {isLoading ? (
-            <div className="flex min-h-56 items-center justify-center rounded-xl border border-[#292E3A] bg-[#141720]/70">
-              <div className="flex items-center gap-3 text-sm text-[#9298A5]">
-                <RefreshCw className="h-4 w-4 animate-spin text-[#FF4655]" />
+            <div className="flex min-h-56 items-center justify-center rounded-xl border border-[#3b3c32] bg-[#22231d]">
+              <div className="flex items-center gap-3 text-sm text-[#b8b3a5]">
+                <RefreshCw className="h-4 w-4 animate-spin text-[#617143]" />
                 Scanning for public rooms...
               </div>
             </div>
@@ -295,40 +285,39 @@ export default function DashboardPage() {
                 return (
                   <article
                     key={room.id}
-                    className="group relative flex min-h-60 flex-col overflow-hidden rounded-xl border border-[#292E3A] bg-[#141720]/90 p-5 transition-all hover:-translate-y-0.5 hover:border-[#FF4655]/50 hover:shadow-[0_12px_36px_rgba(0,0,0,0.28)]"
+                    className="group relative flex min-h-60 flex-col overflow-hidden rounded-xl border border-[#3b3c32] bg-[#22231d] p-5 transition-colors hover:border-[#525447]"
                   >
-                    <div className="absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-[#FF4655] to-transparent opacity-70" />
                     <div className="mb-5 flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="mb-2 flex items-center gap-2">
-                          <span className="rounded border border-[#00F0FF]/20 bg-[#00F0FF]/[0.07] px-2 py-1 font-tactical text-[9px] uppercase tracking-widest text-[#00F0FF]">
+                          <span className="rounded border border-[#3b3c32] px-2 py-1 text-[10px] text-[#b8b3a5]">
                             Public
                           </span>
-                          <span className="truncate font-tactical text-[10px] tracking-wider text-[#687080]">
+                          <span className="truncate font-tactical text-[10px] text-[#938d7d]">
                             {room.id}
                           </span>
                         </div>
-                        <h3 className="truncate font-display text-lg font-bold text-white">
+                        <h3 className="truncate font-display text-lg font-medium text-[#ece8dc]">
                           {room.name}
                         </h3>
                       </div>
-                      <Globe2 className="mt-1 h-4 w-4 shrink-0 text-[#00F0FF]/70" />
+                      <Globe2 className="mt-1 h-4 w-4 shrink-0 text-[#938d7d]" />
                     </div>
 
-                    <p className="mb-5 line-clamp-2 min-h-10 text-sm leading-5 text-[#9298A5]">
+                    <p className="mb-5 line-clamp-2 min-h-10 text-sm leading-5 text-[#b8b3a5]">
                       {room.description || 'No briefing added. Join to review the team strategy.'}
                     </p>
 
-                    <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#292E3A] pt-4">
-                      <div className="inline-flex items-center gap-2 text-xs text-[#9298A5]">
-                        <Users className="h-3.5 w-3.5 text-[#A855F7]" />
+                    <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#3b3c32] pt-4">
+                      <div className="inline-flex items-center gap-2 text-xs text-[#b8b3a5]">
+                        <Users className="h-3.5 w-3.5 text-[#938d7d]" />
                         <span className="font-tactical">
                           {room.memberCount}/{room.maxParticipants}
                         </span>
                         <span>operators</span>
                       </div>
-                      <div className="inline-flex min-w-0 items-center gap-2 text-xs text-[#9298A5]">
-                        <Map className="h-3.5 w-3.5 shrink-0 text-[#FF4655]" />
+                      <div className="inline-flex min-w-0 items-center gap-2 text-xs text-[#b8b3a5]">
+                        <Map className="h-3.5 w-3.5 shrink-0 text-[#938d7d]" />
                         <span className="truncate capitalize">{mapName}</span>
                       </div>
                     </div>
@@ -337,14 +326,14 @@ export default function DashboardPage() {
                       <button
                         type="button"
                         disabled
-                        className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg border border-[#292E3A] py-2.5 text-xs font-display font-bold uppercase tracking-wider text-[#687080]"
+                        className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg border border-[#3b3c32] py-2.5 text-xs font-display font-medium text-[#938d7d]"
                       >
                         Room full
                       </button>
                     ) : (
                       <Link
                         href={`/room/${encodeURIComponent(room.id)}`}
-                        className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF4655] py-2.5 text-xs font-display font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#e03545]"
+                        className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#617143] py-2.5 text-xs font-display font-medium text-white transition-colors hover:bg-[#52613a]"
                       >
                         Join room
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -355,14 +344,14 @@ export default function DashboardPage() {
               })}
             </div>
           ) : (
-            <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#292E3A] bg-[#141720]/50 px-5 text-center">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#292E3A] bg-[#191D27]">
-                <Search className="h-5 w-5 text-[#687080]" />
+              <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#3b3c32] bg-[#22231d] px-5 text-center">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#3b3c32] bg-[#2b2c24]">
+                <Search className="h-5 w-5 text-[#938d7d]" />
               </div>
-              <h3 className="font-display text-base font-bold text-white">
+              <h3 className="font-display text-base font-bold text-[#ece8dc]">
                 {search ? 'No matching rooms' : 'No public rooms yet'}
               </h3>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-[#9298A5]">
+              <p className="mt-2 max-w-sm text-sm leading-6 text-[#b8b3a5]">
                 {search
                   ? 'Try another room name, map, or room code.'
                   : 'When someone opens a public room, it will appear here. Check back soon.'}
@@ -371,7 +360,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="mt-4 text-xs font-display font-semibold text-[#00F0FF] hover:text-white"
+                  className="mt-4 text-xs font-display font-medium text-[#bac795] hover:text-[#ece8dc]"
                 >
                   Clear search
                 </button>

@@ -11,8 +11,8 @@ const DynamicTacticalCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full min-h-[600px] bg-[#0B0D12] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 text-[#FF4655] animate-spin" />
+      <div className="w-full h-full min-h-[600px] bg-[#191a15] flex flex-col items-center justify-center gap-3">
+        <Loader2 className="w-8 h-8 text-[#617143] animate-spin" />
         <div className="text-xs font-tactical text-[#9298A5] tracking-widest uppercase">
           INITIALIZING TACTICAL RADAR CANVAS...
         </div>

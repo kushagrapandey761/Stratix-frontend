@@ -87,8 +87,8 @@ const TOOLS: ToolDefinition[] = [
 
 export function CanvasToolbar({ currentTool, onSelectTool }: CanvasToolbarProps) {
   return (
-    <aside className="absolute left-4 top-20 z-30 grid grid-cols-2 content-start items-center bg-[#141720]/95 backdrop-blur-md border border-[#292E3A] rounded-xl p-1.5 shadow-2xl gap-1.5">
-      <div className="col-span-2 text-[9px] font-tactical text-[#9298A5] px-1 py-0.5 uppercase tracking-wider text-center border-b border-[#292E3A] pb-1 w-full">
+    <aside className="absolute left-4 top-20 z-30 grid grid-cols-2 content-start items-center gap-1.5 rounded-xl border border-[#3b3c32] bg-[#22231d] p-1.5 shadow-lg shadow-[#343025]/10">
+      <div className="col-span-2 w-full border-b border-[#3b3c32] px-1 py-1 text-center text-[10px] font-tactical text-[#b8b3a5]">
         TOOLS
       </div>
 
@@ -104,16 +104,16 @@ export function CanvasToolbar({ currentTool, onSelectTool }: CanvasToolbarProps)
               title={`${tool.label} (${tool.hotkey}) - ${tool.description}`}
               className={`relative group w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
                 isActive
-                  ? 'bg-[#FF4655] text-white shadow-[0_0_15px_rgba(255,70,85,0.4)] scale-105'
-                  : 'text-[#9298A5] hover:text-white hover:bg-[#191D27]'
+                  ? 'bg-[#617143] text-white'
+                  : 'text-[#b8b3a5] hover:bg-[#2b2c24] hover:text-[#ece8dc]'
               }`}
             >
               <Icon className="w-4 h-4" />
 
               {/* Floating tooltip on hover */}
-              <div className="absolute left-full ml-3 px-2.5 py-1.5 rounded-md bg-[#191D27] border border-[#292E3A] text-white text-xs font-display whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 shadow-xl flex items-center gap-2">
+              <div className="pointer-events-none absolute left-full z-50 ml-3 flex items-center gap-2 whitespace-nowrap rounded-md border border-[#3b3c32] bg-[#22231d] px-2.5 py-1.5 text-xs font-display text-[#ece8dc] opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
                 <span className="font-bold">{tool.label}</span>
-                <span className="font-tactical text-[10px] text-[#FF4655] bg-[#0B0D12] px-1.5 py-0.5 rounded border border-[#292E3A]">
+                <span className="rounded border border-[#3b3c32] bg-[#2b2c24] px-1.5 py-0.5 text-[10px] font-tactical text-[#bac795]">
                   {tool.hotkey}
                 </span>
               </div>

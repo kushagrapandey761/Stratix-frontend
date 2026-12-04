@@ -56,9 +56,9 @@ export function VoiceControls({
         <button
           onClick={onEnableMic}
           title="Join Tactical Voice Comms and enable incoming audio"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF4655]/10 border border-[#FF4655]/40 text-[#FF4655] hover:bg-[#FF4655] hover:text-white transition-all text-xs font-display font-bold shadow-lg shadow-[#FF4655]/10 group"
+          className="flex items-center gap-1.5 rounded-lg border border-[#617143]/25 bg-[#617143]/10 px-3 py-1.5 text-xs font-display font-medium text-[#bac795] transition-colors hover:bg-[#617143] hover:text-white"
         >
-          <Radio className="w-3.5 h-3.5 animate-pulse" />
+          <Radio className="w-3.5 h-3.5" />
           <span>JOIN VOICE</span>
         </button>
         {micError && (
@@ -71,12 +71,12 @@ export function VoiceControls({
   }
 
   return (
-    <div className="flex items-center gap-1.5 bg-[#191D27] border border-[#292E3A] rounded-lg p-1 shadow-md">
+    <div className="flex items-center gap-1.5 rounded-lg border border-[#3b3c32] bg-[#22231d] p-1 shadow-sm">
       {audioPlaybackBlocked && (
         <button
           onClick={onEnableAudio}
           title="Enable incoming voice audio"
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-display font-bold text-[#00F0FF] hover:bg-[#141720]"
+          className="flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-display font-medium text-[#b8b3a5] hover:bg-[#2b2c24]"
         >
           <Volume2 className="w-3.5 h-3.5" />
           <span className="text-[10px] font-tactical">ENABLE AUDIO</span>
@@ -87,12 +87,12 @@ export function VoiceControls({
       <button
         onClick={onToggleMute}
         title={isMuted ? 'Unmute Microphone (M)' : 'Mute Microphone (M)'}
-        className={`relative flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-display font-bold transition-all ${
+        className={`relative flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-display font-medium transition-colors ${
           isMuted
-            ? 'bg-[#FF4655]/20 text-[#FF4655] border border-[#FF4655]/30'
+            ? 'bg-[#a63f31]/[0.06] text-[#8c352b] border border-[#a63f31]/25'
             : isSpeakingLocally
-            ? 'bg-green-500/20 text-green-400 border border-green-500/50 shadow-[0_0_12px_rgba(34,197,94,0.4)]'
-            : 'bg-[#141720] text-slate-200 border border-[#292E3A] hover:border-slate-400'
+            ? 'bg-green-500/10 text-green-300 border border-green-500/25'
+            : 'bg-[#191a15] text-[#ece8dc] border border-[#3b3c32] hover:border-[#525447]'
         }`}
       >
         {isMuted ? (
@@ -109,10 +109,10 @@ export function VoiceControls({
       <button
         onClick={onToggleDeafen}
         title={isDeafened ? 'Undeafen Voice' : 'Deafen (Mute incoming teammates)'}
-        className={`p-1.5 rounded transition-all ${
+        className={`p-1.5 rounded transition-colors ${
           isDeafened
-            ? 'bg-[#FF4655]/20 text-[#FF4655] border border-[#FF4655]/30'
-            : 'text-[#9298A5] hover:text-white hover:bg-[#141720]'
+            ? 'bg-[#a63f31]/[0.06] text-[#8c352b] border border-[#a63f31]/25'
+            : 'text-[#b8b3a5] hover:text-[#ece8dc] hover:bg-[#2b2c24]'
         }`}
       >
         {isDeafened ? <VolumeX className="w-3.5 h-3.5" /> : <Headphones className="w-3.5 h-3.5" />}

@@ -106,7 +106,7 @@ export default function TacticalCanvas({
 
   // Tools & Styling
   const [currentTool, setCurrentTool] = useState<CanvasTool>('draw');
-  const [currentColor, setCurrentColor] = useState<string>('#FF4655');
+  const [currentColor, setCurrentColor] = useState<string>('#617143');
   const [strokeWidth, setStrokeWidth] = useState<number>(4);
 
   // Canvas elements state + History for Undo/Redo
@@ -755,7 +755,7 @@ export default function TacticalCanvas({
           <img
             src={currentMap.displayIcon}
             alt={currentMap.displayName}
-            className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(255,70,85,0.15)] select-none opacity-95"
+            className="w-full h-full object-contain select-none opacity-95"
             draggable={false}
             onError={(e) => {
               // Graceful fallback to splash image if minimap network hiccup
@@ -768,7 +768,7 @@ export default function TacticalCanvas({
             <span className="text-xs font-display font-black text-white tracking-widest uppercase">
               {currentMap.displayName}
             </span>
-            <span className="text-[9px] font-tactical px-1.5 py-0.5 rounded bg-[#FF4655]/10 border border-[#FF4655]/30 text-[#FF4655]">
+            <span className="text-[9px] font-tactical px-1.5 py-0.5 rounded bg-[#617143]/10 border border-[#617143]/30 text-[#52613a]">
               {getMapSiteCount(currentMap)
                 ? `${getMapSiteCount(currentMap)} SITES`
                 : 'TACTICAL MAP'}

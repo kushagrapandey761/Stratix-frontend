@@ -25,7 +25,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body bg-[#0B0D12] text-[#F5F5F5] antialiased">
+      <body className="font-body bg-[#191a15] text-[#ece8dc] antialiased">
         {children}
       </body>
     </html>

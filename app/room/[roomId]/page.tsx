@@ -340,7 +340,7 @@ export default function RoomPage() {
 
   if (userName === null) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] flex items-center justify-center p-4 text-sm font-tactical text-[#9298A5]">
+      <div className="min-h-screen bg-[#191a15] flex items-center justify-center p-4 text-sm font-tactical text-[#b8b3a5]">
         VERIFYING CALLSIGN...
       </div>
     );
@@ -361,21 +361,21 @@ export default function RoomPage() {
   }
 
   return (
-    <div className="h-screen w-screen bg-[#0B0D12] text-[#F5F5F5] flex flex-col font-body overflow-hidden">
+    <div className="h-screen w-screen bg-[#191a15] text-[#ece8dc] flex flex-col font-body overflow-hidden">
       {/* Top Tactical Bar */}
-      <header className="h-14 border-b border-[#292E3A] bg-[#141720]/90 backdrop-blur-md px-5 flex items-center justify-between z-20 flex-shrink-0">
+      <header className="h-14 border-b border-[#3b3c32] bg-[#22231d] px-5 flex items-center justify-between z-20 flex-shrink-0">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
             <BrandLogo size={28} />
           </Link>
 
-          <div className="h-4 w-px bg-[#292E3A]" />
+          <div className="h-4 w-px bg-[#3b3c32]" />
 
           <div className="flex items-center gap-3">
-            <span className="text-sm font-display font-bold text-white uppercase tracking-wide truncate max-w-[200px] sm:max-w-xs">
+            <span className="text-sm font-display font-medium text-[#ece8dc] truncate max-w-[200px] sm:max-w-xs">
               {room?.name || 'INITIALIZING ROOM...'}
             </span>
-            <span className="text-[10px] font-tactical px-2 py-0.5 rounded bg-[#FF4655]/10 border border-[#FF4655]/30 text-[#FF4655] uppercase">
+            <span className="text-[10px] font-tactical px-2 py-0.5 rounded bg-[#617143]/10 border border-[#617143]/25 text-[#bac795]">
               {activeMap?.displayName ?? 'LOADING MAPS...'}
             </span>
           </div>
@@ -387,15 +387,15 @@ export default function RoomPage() {
             className={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-tactical border ${
               isConnected
                 ? 'bg-green-500/10 border-green-500/30 text-green-400'
-                : 'bg-[#FF4655]/10 border-[#FF4655]/30 text-[#FF4655]'
+                : 'bg-[#a63f31]/[0.06] border-[#a63f31]/25 text-[#8c352b]'
             }`}
           >
             {isConnected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
             <span>{isConnected ? 'TACTICAL LINK ACTIVE' : 'CONNECTING...'}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#191D27] border border-[#292E3A] text-xs font-tactical text-[#9298A5]">
-            <Users className="w-3.5 h-3.5 text-[#00F0FF]" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#2b2c24] border border-[#3b3c32] text-xs font-tactical text-[#b8b3a5]">
+            <Users className="w-3.5 h-3.5 text-[#b8b3a5]" />
             <span>
               {room?.members.length || 1} / {room?.maxParticipants || 5} OPERATORS
             </span>
@@ -423,7 +423,7 @@ export default function RoomPage() {
             className={`flex items-center gap-1.5 text-xs font-display font-bold px-3 py-1.5 rounded-lg border transition-all ${
               copied
                 ? 'bg-green-500/20 text-green-400 border-green-500/40'
-                : 'bg-[#191D27] text-white border-[#292E3A] hover:border-[#FF4655]'
+                : 'bg-[#22231d] text-[#ece8dc] border-[#3b3c32] hover:border-[#617143]'
             }`}
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -432,7 +432,7 @@ export default function RoomPage() {
 
           <button
             onClick={handleLeave}
-            className="flex items-center gap-1.5 text-xs font-display font-bold px-3 py-1.5 rounded-lg bg-[#FF4655]/10 border border-[#FF4655]/30 text-[#FF4655] hover:bg-[#FF4655] hover:text-white transition-all cursor-pointer"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#a63f31]/20 bg-[#a63f31]/[0.06] px-3 py-1.5 text-xs font-display font-medium text-[#8c352b] transition-colors hover:bg-[#a63f31] hover:text-white"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">LEAVE</span>
@@ -443,7 +443,7 @@ export default function RoomPage() {
       {/* Main Workspace Layout */}
       <div className="flex-1 flex overflow-hidden relative">
         {/* Interactive Tactical Canvas Area */}
-        <main className="flex-1 relative h-full w-full overflow-hidden bg-[#0B0D12]">
+        <main className="flex-1 relative h-full w-full overflow-hidden bg-[#2b2c24]">
           {activeMap ? (
             <CanvasWrapper
               currentMap={activeMap}
@@ -456,7 +456,7 @@ export default function RoomPage() {
               }}
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-xs font-tactical text-[#9298A5]">
+              <div className="flex h-full items-center justify-center text-xs font-tactical text-[#b8b3a5]">
               LOADING MAP DATABASE...
             </div>
           )}
@@ -464,13 +464,13 @@ export default function RoomPage() {
 
         {/* Right Sidebar: Active Roster & Live Logs */}
         <aside
-          className={`border-l border-[#292E3A] bg-[#141720] flex flex-col z-20 flex-shrink-0 transition-[width] duration-200 ${
+          className={`border-l border-[#3b3c32] bg-[#22231d] flex flex-col z-20 flex-shrink-0 transition-[width] duration-200 ${
             isSidebarCollapsed ? 'w-12' : 'w-72'
           }`}
         >
           {/* Roster Header */}
           <div
-            className={`border-b border-[#292E3A] flex ${
+            className={`border-b border-[#3b3c32] flex ${
               isSidebarCollapsed
                 ? 'flex-col items-center gap-3 p-2'
                 : 'items-center justify-between gap-2 p-3.5'
@@ -483,7 +483,7 @@ export default function RoomPage() {
               title={`${isSidebarCollapsed ? 'Expand' : 'Collapse'} active operators`}
               aria-expanded={!isSidebarCollapsed}
               aria-controls="operator-sidebar-content"
-              className={`flex items-center gap-1.5 bg-[#141720]/95 backdrop-blur-md border border-[#292E3A] hover:border-[#FF4655] rounded-full text-[10px] font-tactical text-[#9298A5] hover:text-white transition-all shadow-xl ${
+              className={`flex items-center gap-1.5 rounded-lg border border-[#3b3c32] bg-[#191a15] text-[10px] font-tactical text-[#b8b3a5] transition-colors hover:border-[#617143] hover:text-[#ece8dc] ${
                 isSidebarCollapsed ? 'px-1.5 py-1' : 'px-3 py-1'
               }`}
             >
@@ -491,7 +491,7 @@ export default function RoomPage() {
                 <ChevronLeft className="w-3 h-3" />
               ) : (
                 <>
-                  <Users className="w-3 h-3 text-[#FF4655]" />
+                  <Users className="w-3 h-3 text-[#617143]" />
                   <span>ACTIVE OPERATORS ({room?.members.length || 0})</span>
                   <ChevronRight className="w-3 h-3" />
                 </>
@@ -499,7 +499,7 @@ export default function RoomPage() {
             </button>
 
             {isSidebarCollapsed ? (
-              <div className="flex flex-col items-center gap-1 text-[#9298A5]" title="Active operators">
+              <div className="flex flex-col items-center gap-1 text-[#b8b3a5]" title="Active operators">
                 <Users className="w-4 h-4" />
                 <span className="text-[10px] font-tactical">{room?.members.length || 0}</span>
               </div>
@@ -516,12 +516,12 @@ export default function RoomPage() {
             hidden={isSidebarCollapsed}
           >
             {room?.members.some((member) => member.id === socketId) && (
-              <section className="border-b border-[#292E3A] bg-[#10141D] p-3">
+              <section className="border-b border-[#3b3c32] bg-[#191a15] p-3">
                 <div className="mb-1">
-                  <h2 className="text-[10px] font-tactical font-bold uppercase tracking-wider text-white">
+                  <h2 className="text-sm font-medium text-[#ece8dc]">
                     Choose your agent
                   </h2>
-                  <p className="mt-0.5 text-[9px] text-[#9298A5]">
+                  <p className="mt-1 text-xs text-[#b8b3a5]">
                     Your pick is shared with the room.
                   </p>
                 </div>
@@ -557,10 +557,10 @@ export default function RoomPage() {
               return (
                 <React.Fragment key={member.id}>
                   <div
-                    className={`p-2.5 rounded-lg bg-[#191D27] border transition-all flex items-center justify-between ${
+                    className={`p-2.5 rounded-lg bg-[#22231d] border transition-colors flex items-center justify-between ${
                       isSpeaking
                         ? 'border-green-500 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
-                        : 'border-[#292E3A] hover:border-[#3a3f4d]'
+                        : 'border-[#3b3c32] hover:border-[#525447]'
                     }`}
                   >
                   <div className="flex items-center gap-2.5">
@@ -584,11 +584,11 @@ export default function RoomPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-display font-bold text-white truncate max-w-[120px]">
+                        <span className="text-xs font-display font-medium text-[#ece8dc] truncate max-w-[120px]">
                           {member.name}
                         </span>
                         {isYou && (
-                          <span className="text-[9px] font-tactical text-[#00F0FF]">(YOU)</span>
+              <span className="text-[9px] font-tactical text-[#aaa398]">(you)</span>
                         )}
                         {/* Voice Status Indicator */}
                         {isSpeaking ? (
@@ -601,9 +601,9 @@ export default function RoomPage() {
                           </span>
                         ) : null}
                       </div>
-                      <div className="text-[9px] font-tactical text-[#9298A5] flex items-center gap-1">
+                      <div className="text-[9px] font-tactical text-[#b8b3a5] flex items-center gap-1">
                         {isLeader ? (
-                          <span className="text-[#FF4655] flex items-center gap-1 font-bold">
+                          <span className="text-[#bac795] flex items-center gap-1 font-medium">
                             <Crown className="w-2.5 h-2.5" /> LEADER
                           </span>
                         ) : (
@@ -624,43 +624,43 @@ export default function RoomPage() {
               </div>
 
               {/* Tactical Legend Box */}
-              <div className="p-3 border-t border-[#292E3A] bg-[#10141D] text-[10px] font-tactical space-y-1">
-            <div className="text-[#9298A5] uppercase tracking-wider mb-1 font-bold">
-              Color Protocol
+              <div className="space-y-1 border-t border-[#3b3c32] bg-[#191a15] p-3 text-[10px] font-tactical">
+            <div className="mb-1 text-[#b8b3a5]">
+              Drawing colors
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
+            <div className="flex items-center gap-2 text-[#b8b3a5]">
               <span className="w-2 h-2 rounded-full bg-[#FF4655]" />
               <span>Red: Enemy / Execute</span>
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
+            <div className="flex items-center gap-2 text-[#b8b3a5]">
               <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
               <span>Green: Push / Rotates</span>
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
+            <div className="flex items-center gap-2 text-[#b8b3a5]">
               <span className="w-2 h-2 rounded-full bg-[#3B82F6]" />
               <span>Blue: Utility & Smokes</span>
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
+            <div className="flex items-center gap-2 text-[#b8b3a5]">
               <span className="w-2 h-2 rounded-full bg-[#EAB308]" />
               <span>Yellow: Hazard & Flash</span>
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
+            <div className="flex items-center gap-2 text-[#b8b3a5]">
               <span className="w-2 h-2 rounded-full bg-[#A855F7]" />
               <span>Purple: Fake & Alternate</span>
             </div>
               </div>
 
               {/* Activity / Sync Stream */}
-              <div className="border-t border-[#292E3A] p-3 bg-[#0B0D12]">
-            <div className="text-[10px] font-tactical text-[#9298A5] uppercase tracking-wider mb-1.5">
-              Tactical Event Log
+              <div className="border-t border-[#3b3c32] bg-[#22231d] p-3">
+            <div className="mb-1.5 text-xs text-[#b8b3a5]">
+              Room activity
             </div>
-            <div className="space-y-1 max-h-28 overflow-y-auto font-tactical text-[10px] text-[#9298A5]">
+            <div className="max-h-28 space-y-1 overflow-y-auto font-tactical text-[10px] text-[#b8b3a5]">
               {activityLogs.length === 0 ? (
-                <div className="text-[#4a5160]">No events recorded yet.</div>
+                <div className="text-[#938d7d]">No events recorded yet</div>
               ) : (
                 activityLogs.map((log, i) => (
-                  <div key={i} className="leading-tight text-slate-400">
+                  <div key={i} className="leading-tight text-[#b8b3a5]">
                     {log}
                   </div>
                 ))

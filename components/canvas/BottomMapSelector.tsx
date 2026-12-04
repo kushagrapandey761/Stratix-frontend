@@ -19,16 +19,16 @@ export function BottomMapSelector({ currentMap, maps, onSelectMap }: BottomMapSe
       {/* Toggle button */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="mb-1.5 flex items-center gap-1.5 px-3 py-1 bg-[#141720]/95 backdrop-blur-md border border-[#292E3A] hover:border-[#FF4655] rounded-full text-[10px] font-tactical text-[#9298A5] hover:text-white transition-all shadow-xl"
+        className="mb-1.5 flex items-center gap-1.5 rounded-lg border border-[#3b3c32] bg-[#22231d] px-3 py-1 text-[10px] font-tactical text-[#b8b3a5] shadow-lg shadow-[#343025]/10 transition-colors hover:border-[#617143] hover:text-[#ece8dc]"
       >
-        <MapIcon className="w-3 h-3 text-[#FF4655]" />
+        <MapIcon className="w-3 h-3 text-[#617143]" />
         <span>MAP SELECTOR ({maps.length})</span>
         {isExpanded ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
       </button>
 
       {/* Map Strip */}
       {isExpanded && (
-        <div className="bg-[#141720]/95 backdrop-blur-md border border-[#292E3A] rounded-xl p-2 shadow-2xl flex items-center gap-2 max-w-[85vw] overflow-x-auto scrollbar-none animate-slide-up">
+        <div className="flex max-w-[85vw] items-center gap-2 overflow-x-auto rounded-xl border border-[#3b3c32] bg-[#22231d] p-2 shadow-lg shadow-[#343025]/10 scrollbar-none animate-slide-up">
           {maps.map((map) => {
             const isSelected = map.uuid === currentMap.uuid;
             const siteCount = getMapSiteCount(map);
@@ -39,8 +39,8 @@ export function BottomMapSelector({ currentMap, maps, onSelectMap }: BottomMapSe
                 onClick={() => onSelectMap(map)}
                 className={`relative flex-shrink-0 w-24 h-14 rounded-lg overflow-hidden border transition-all group ${
                   isSelected
-                    ? 'border-[#FF4655] shadow-[0_0_15px_rgba(255,70,85,0.4)] scale-105'
-                    : 'border-[#292E3A] hover:border-[#9298A5] opacity-60 hover:opacity-100'
+                    ? 'border-[#617143]'
+                    : 'border-[#3b3c32] hover:border-[#525447] opacity-75 hover:opacity-100'
                 }`}
               >
                 <img
@@ -58,7 +58,7 @@ export function BottomMapSelector({ currentMap, maps, onSelectMap }: BottomMapSe
                   <span className="text-[10px] font-display font-black text-white uppercase tracking-wider truncate">
                     {map.displayName}
                   </span>
-                  <span className="text-[8px] font-tactical text-[#FF4655]">
+                  <span className="text-[8px] font-tactical text-white">
                     {siteCount ? `${siteCount}S` : null}
                   </span>
                 </div>

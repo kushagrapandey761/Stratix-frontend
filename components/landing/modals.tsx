@@ -88,19 +88,19 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
         className="absolute inset-0 bg-black/75 backdrop-blur-sm"
         onClick={handleClose}
       />
-      <div className="relative w-full max-w-md bg-[#141720] border border-[#292E3A] rounded-xl shadow-2xl animate-slide-up">
-        <div className="flex items-center justify-between p-5 border-b border-[#292E3A]">
+      <div className="relative w-full max-w-md rounded-xl border border-[#3b3c32] bg-[#22231d] shadow-2xl animate-slide-up">
+        <div className="flex items-center justify-between border-b border-[#3b3c32] p-5">
           <div>
-            <div className="text-[10px] font-tactical text-[#FF4655] tracking-widest uppercase mb-0.5">
+            <div className="mb-1 text-sm text-[#bac795]">
               {step === "form" ? "NEW WAR ROOM" : "ROOM ESTABLISHED"}
             </div>
-            <h2 className="text-lg font-display font-black text-white uppercase tracking-wider">
+            <h2 className="text-lg font-display font-medium text-[#ece8dc]">
               {step === "form" ? "Create Room" : "Share & Deploy"}
             </h2>
           </div>
           <button
             onClick={handleClose}
-            className="text-[#9298A5] hover:text-white transition-colors p-1 cursor-pointer"
+            className="cursor-pointer p-1 text-[#b8b3a5] transition-colors hover:text-[#ece8dc]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -109,13 +109,13 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
         {step === "form" ? (
           <div className="p-5 space-y-4">
             {error && (
-              <div className="p-3 bg-[#FF4655]/10 border border-[#FF4655]/30 rounded-lg text-xs font-tactical text-[#FF4655]">
+              <div className="rounded-lg border border-[#a63f31]/25 bg-[#a63f31]/[0.06] p-3 text-xs text-[#8c352b]">
                 ⚠️ {error}
               </div>
             )}
 
             <div>
-              <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+              <label className="mb-2 block text-sm text-[#b8b3a5]">
                 Your Callsign / Name *
               </label>
               <input
@@ -123,24 +123,24 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
                 placeholder="e.g. TenZ, ViperProtocol"
-                className="w-full bg-[#0B0D12] border border-[#292E3A] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#4a5160] focus:outline-none focus:border-[#FF4655] transition-colors font-body"
+                className="w-full rounded-lg border border-[#3b3c32] bg-[#191a15] px-3 py-2.5 text-sm text-[#ece8dc] placeholder:text-[#938d7d] transition-colors focus:border-[#617143] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+              <label className="mb-2 block text-sm text-[#b8b3a5]">
                 Room Name *
               </label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Ascent B-Site Execute"
-                className="w-full bg-[#0B0D12] border border-[#292E3A] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#4a5160] focus:outline-none focus:border-[#FF4655] transition-colors font-body"
+                className="w-full rounded-lg border border-[#3b3c32] bg-[#191a15] px-3 py-2.5 text-sm text-[#ece8dc] placeholder:text-[#938d7d] transition-colors focus:border-[#617143] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+              <label className="mb-2 block text-sm text-[#b8b3a5]">
                 Tactical Notes (optional)
               </label>
               <textarea
@@ -148,12 +148,12 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
                 onChange={(e) => setDesc(e.target.value)}
                 placeholder="Brief strategy overview..."
                 rows={2}
-                className="w-full bg-[#0B0D12] border border-[#292E3A] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#4a5160] focus:outline-none focus:border-[#FF4655] transition-colors resize-none font-body"
+                className="w-full resize-none rounded-lg border border-[#3b3c32] bg-[#191a15] px-3 py-2.5 text-sm text-[#ece8dc] placeholder:text-[#938d7d] transition-colors focus:border-[#617143] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+              <label className="mb-2 block text-sm text-[#b8b3a5]">
                 Visibility
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -164,8 +164,8 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
                     onClick={() => setVisibility(v)}
                     className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border text-sm font-display font-semibold transition-all cursor-pointer ${
                       visibility === v
-                        ? "border-[#FF4655] bg-[#FF4655]/10 text-white"
-                        : "border-[#292E3A] text-[#9298A5] hover:border-[#9298A5]"
+                        ? "border-[#617143] bg-[#617143]/10 text-[#ece8dc]"
+                        : "border-[#3b3c32] text-[#b8b3a5] hover:border-[#525447]"
                     }`}
                   >
                     {v === "private" ? (
@@ -180,8 +180,8 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
             </div>
 
             <div>
-              <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
-                Max Players: <span className="text-white">{maxPlayers}</span>
+              <label className="mb-2 block text-sm text-[#b8b3a5]">
+                Max players: <span className="text-[#ece8dc]">{maxPlayers}</span>
               </label>
               <input
                 type="range"
@@ -189,9 +189,9 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
                 max={10}
                 value={maxPlayers}
                 onChange={(e) => setMaxPlayers(Number(e.target.value))}
-                className="w-full accent-[#FF4655]"
+                className="w-full accent-[#617143]"
               />
-              <div className="flex justify-between text-[10px] text-[#4a5160] font-tactical mt-0.5">
+              <div className="mt-1 flex justify-between text-xs text-[#938d7d]">
                 <span>2 players</span>
                 <span>10 players</span>
               </div>
@@ -200,7 +200,7 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
             <button
               onClick={handleCreate}
               disabled={isLoading || !name.trim()}
-              className="w-full bg-[#FF4655] hover:bg-[#e03545] disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold text-sm py-3 rounded-lg transition-colors mt-2 flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#617143] py-3 text-sm font-display font-medium text-white transition-colors hover:bg-[#52613a] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isLoading ? (
                 <>
@@ -214,24 +214,24 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
           </div>
         ) : (
           <div className="p-5 space-y-4">
-            <div className="bg-[#0B0D12] border border-[#292E3A] rounded-lg p-4 text-center">
-              <div className="text-[10px] font-tactical text-[#9298A5] tracking-widest uppercase mb-1">
+              <div className="rounded-lg border border-[#3b3c32] bg-[#191a15] p-4 text-center">
+              <div className="mb-1 text-xs text-[#b8b3a5]">
                 Official Room Code
               </div>
-              <div className="text-3xl font-tactical font-black text-[#FF4655] tracking-widest">
+              <div className="text-3xl font-tactical font-medium tracking-widest text-[#bac795]">
                 {createdRoom?.id}
               </div>
-              <div className="text-xs text-[#9298A5] font-display mt-1">
+              <div className="mt-1 text-xs text-[#b8b3a5] font-display">
                 {createdRoom?.name}
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+              <label className="mb-2 block text-sm text-[#b8b3a5]">
                 Teammate Invitation Link
               </label>
               <div className="flex gap-2">
-                <div className="flex-1 bg-[#0B0D12] border border-[#292E3A] rounded-lg px-3 py-2 text-xs text-[#9298A5] font-tactical truncate flex items-center">
+                <div className="flex flex-1 items-center truncate rounded-lg border border-[#3b3c32] bg-[#191a15] px-3 py-2 text-xs text-[#b8b3a5] font-tactical">
                   stratix.gg/room/{createdRoom?.id}
                 </div>
                 <button
@@ -240,7 +240,7 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
                   className={`px-3 py-2 rounded-lg text-xs font-display font-bold transition-all flex items-center gap-1.5 ${
                     copied
                       ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                      : "bg-[#FF4655]/10 text-[#FF4655] border border-[#FF4655]/30 hover:bg-[#FF4655]/20"
+                      : "border border-[#617143]/30 bg-[#617143]/10 text-[#bac795] hover:bg-[#617143]/15"
                   }`}
                 >
                   {copied ? (
@@ -259,7 +259,7 @@ export function CreateRoomModal({ open, onClose }: { open: boolean; onClose: () 
             <Link
               href={`/room/${createdRoom?.id}`}
               onClick={handleClose}
-              className="flex items-center justify-center gap-2 w-full bg-[#FF4655] hover:bg-[#e03545] text-white font-display font-bold text-sm py-3 rounded-lg transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#617143] py-3 text-sm font-display font-medium text-white transition-colors hover:bg-[#52613a]"
             >
               Enter War Room
               <ArrowRight className="w-4 h-4" />
@@ -313,19 +313,19 @@ export function JoinRoomModal({ open, onClose }: { open: boolean; onClose: () =>
         className="absolute inset-0 bg-black/75 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-sm bg-[#141720] border border-[#292E3A] rounded-xl shadow-2xl animate-slide-up">
-        <div className="flex items-center justify-between p-5 border-b border-[#292E3A]">
+      <div className="relative w-full max-w-sm rounded-xl border border-[#3b3c32] bg-[#22231d] shadow-2xl animate-slide-up">
+        <div className="flex items-center justify-between border-b border-[#3b3c32] p-5">
           <div>
-            <div className="text-[10px] font-tactical text-[#A855F7] tracking-widest uppercase mb-0.5">
+            <div className="mb-1 text-sm text-[#bac795]">
               JOIN SESSION
             </div>
-            <h2 className="text-lg font-display font-black text-white uppercase tracking-wider">
+            <h2 className="text-lg font-display font-medium text-[#ece8dc]">
               Enter Room
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="text-[#9298A5] hover:text-white transition-colors p-1 cursor-pointer"
+            className="cursor-pointer p-1 text-[#b8b3a5] transition-colors hover:text-[#ece8dc]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -333,7 +333,7 @@ export function JoinRoomModal({ open, onClose }: { open: boolean; onClose: () =>
 
         <div className="p-5 space-y-4">
           <div>
-            <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+            <label className="mb-2 block text-sm text-[#b8b3a5]">
               Your Callsign
             </label>
             <input
@@ -341,12 +341,12 @@ export function JoinRoomModal({ open, onClose }: { open: boolean; onClose: () =>
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               placeholder="e.g. TenZ, OmenMain"
-              className="w-full bg-[#0B0D12] border border-[#292E3A] rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#4a5160] focus:outline-none focus:border-[#A855F7] transition-colors font-body"
+              className="w-full rounded-lg border border-[#3b3c32] bg-[#191a15] px-3 py-2.5 text-sm text-[#ece8dc] placeholder:text-[#938d7d] transition-colors focus:border-[#617143] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="text-[11px] font-tactical text-[#9298A5] uppercase tracking-widest block mb-1.5">
+            <label className="mb-2 block text-sm text-[#b8b3a5]">
               Room Code or Link
             </label>
             <input
@@ -356,14 +356,14 @@ export function JoinRoomModal({ open, onClose }: { open: boolean; onClose: () =>
                 setError("");
               }}
               placeholder="STRAT-XXXX or paste link"
-              className={`w-full bg-[#0B0D12] border rounded-lg px-3 py-2.5 text-sm text-white placeholder-[#4a5160] focus:outline-none transition-colors font-tactical tracking-widest ${
+              className={`w-full rounded-lg border bg-[#191a15] px-3 py-2.5 text-sm text-[#ece8dc] placeholder:text-[#938d7d] transition-colors focus:outline-none font-tactical tracking-widest ${
                 error
-                  ? "border-[#FF4655]"
-                  : "border-[#292E3A] focus:border-[#A855F7]"
+                  ? "border-[#a63f31]"
+                  : "border-[#3b3c32] focus:border-[#617143]"
               }`}
             />
             {error && (
-              <p className="text-[11px] text-[#FF4655] mt-1.5 font-tactical">
+              <p className="mt-1.5 text-xs text-[#8c352b]">
                 {error}
               </p>
             )}
@@ -371,7 +371,7 @@ export function JoinRoomModal({ open, onClose }: { open: boolean; onClose: () =>
 
           <button
             onClick={handleJoin}
-            className="w-full bg-[#A855F7] hover:bg-[#9333ea] text-white font-display font-bold text-sm py-3 rounded-lg transition-colors cursor-pointer"
+            className="w-full cursor-pointer rounded-lg bg-[#617143] py-3 text-sm font-display font-medium text-white transition-colors hover:bg-[#52613a]"
           >
             CONNECT TO ROOM
           </button>

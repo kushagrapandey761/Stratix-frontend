@@ -101,12 +101,12 @@ export function DrawingSettingsPanel({
   const markerRadius = saturation * 50;
 
   return (
-    <div className="absolute left-4 top-[380px] z-30 flex flex-col items-center bg-[#141720]/95 backdrop-blur-md border border-[#292E3A] rounded-xl p-2 shadow-2xl gap-2 w-40">
+    <div className="absolute left-4 top-[380px] z-30 flex w-40 flex-col items-center gap-2 rounded-xl border border-[#3b3c32] bg-[#22231d] p-2 shadow-lg shadow-[#343025]/10">
       {/* Stroke width selector */}
-      <div className="text-[9px] font-tactical text-[#9298A5] uppercase tracking-wider text-center">
+      <div className="text-center text-[10px] font-tactical text-[#b8b3a5]">
         SIZE
       </div>
-      <div className="grid grid-cols-4 gap-1 w-full pb-2 border-b border-[#292E3A]">
+      <div className="grid w-full grid-cols-4 gap-1 border-b border-[#3b3c32] pb-2">
         {STROKE_WIDTHS.map((width) => (
           <button
             key={width}
@@ -114,8 +114,8 @@ export function DrawingSettingsPanel({
             title={`Stroke width: ${width}px`}
             className={`h-6 rounded flex items-center justify-center transition-all ${
               strokeWidth === width
-                ? 'bg-[#FF4655] text-white font-bold'
-                : 'bg-[#191D27] text-[#9298A5] hover:text-white'
+              ? 'bg-[#617143] text-white font-medium'
+              : 'bg-[#2b2c24] text-[#b8b3a5] hover:text-[#ece8dc]'
             }`}
           >
             <span className="text-[10px] font-tactical">{width}</span>
@@ -123,7 +123,7 @@ export function DrawingSettingsPanel({
         ))}
       </div>
 
-      <div className="text-[9px] font-tactical text-[#9298A5] uppercase tracking-wider text-center">
+      <div className="text-center text-[10px] font-tactical text-[#b8b3a5]">
         COLOR WHEEL
       </div>
       <div
@@ -147,7 +147,7 @@ export function DrawingSettingsPanel({
         onPointerCancel={() => {
           isPickingColor.current = false;
         }}
-        className="relative w-28 h-28 rounded-full border border-white/20 shadow-inner outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] touch-none cursor-crosshair"
+        className="relative h-28 w-28 cursor-crosshair rounded-full border border-[#3b3c32] shadow-inner outline-none focus-visible:ring-2 focus-visible:ring-[#617143] touch-none"
         style={{
           background:
             'radial-gradient(circle, #fff 0%, transparent 72%), conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)',
@@ -174,7 +174,7 @@ export function DrawingSettingsPanel({
             onSelectColor(hsvToHex(hue, saturation, Number(event.currentTarget.value) / 100))
           }
           aria-label="Color brightness"
-          className="min-w-0 flex-1 accent-[#FF4655]"
+          className="min-w-0 flex-1 accent-[#617143]"
         />
       </label>
     </div>

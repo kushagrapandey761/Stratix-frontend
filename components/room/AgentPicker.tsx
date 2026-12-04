@@ -38,7 +38,7 @@ export function AgentPicker({
 
   return (
     <div className="mt-2">
-      <div className="flex items-center rounded-lg border border-[#292E3A] bg-gradient-to-r from-[#1B202B] to-[#121620] p-2 transition hover:border-[#FF4655]/60">
+      <div className="flex items-center rounded-lg border border-[#3b3c32] bg-[#22231d] p-2 transition-colors hover:border-[#525447]">
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
@@ -48,7 +48,7 @@ export function AgentPicker({
           aria-label={selectedAgent ? `Selected agent: ${selectedAgent.displayName}` : 'Choose an agent'}
           className="flex min-w-0 flex-1 items-center gap-2 text-left disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#343A48] bg-[#0B0D12]">
+          <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#3b3c32] bg-[#2b2c24]">
             {selectedAgent?.displayIcon ? (
               <Image
                 src={selectedAgent.displayIcon}
@@ -65,7 +65,7 @@ export function AgentPicker({
             <span className="block text-[9px] font-tactical uppercase tracking-[0.12em] text-[#9298A5]">
               Agent selection
             </span>
-            <span className="block truncate text-xs font-display font-bold text-white">
+            <span className="block truncate text-xs font-display font-medium text-[#ece8dc]">
               {selectedAgent?.displayName || 'Choose your agent'}
             </span>
           </span>
@@ -82,7 +82,7 @@ export function AgentPicker({
             title="Clear selection"
             onClick={() => selectAgent('')}
             disabled={!isConnected}
-            className="ml-1 rounded p-1 text-[#9298A5] transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed"
+            className="ml-1 rounded p-1 text-[#b8b3a5] transition hover:bg-[#2b2c24] hover:text-[#ece8dc] disabled:cursor-not-allowed"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -92,7 +92,7 @@ export function AgentPicker({
       {isOpen && (
         <div
           id="agent-picker-options"
-          className="mt-2 rounded-lg border border-[#343A48] bg-[#10141D] p-2 shadow-xl"
+            className="mt-2 rounded-lg border border-[#3b3c32] bg-[#22231d] p-2 shadow-lg"
         >
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#737B8A]" />
@@ -103,7 +103,7 @@ export function AgentPicker({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search agents..."
               aria-label="Search agents"
-              className="w-full rounded-md border border-[#292E3A] bg-[#0B0D12] py-2 pl-8 pr-2 text-xs text-white outline-none placeholder:text-[#737B8A] focus:border-[#FF4655]/70"
+              className="w-full rounded-md border border-[#3b3c32] bg-[#191a15] py-2 pl-8 pr-2 text-xs text-[#ece8dc] outline-none placeholder:text-[#938d7d] focus:border-[#617143]"
             />
           </div>
 
@@ -134,10 +134,10 @@ export function AgentPicker({
                     }
                     className={`group relative flex min-w-0 flex-col items-center gap-1 rounded-md border p-1.5 transition disabled:cursor-not-allowed disabled:opacity-40 ${
                       isSelected
-                        ? 'border-[#FF4655] bg-[#FF4655]/10'
+                        ? 'border-[#617143] bg-[#617143]/10'
                         : isUnavailable
-                          ? 'border-transparent bg-[#191D27]'
-                          : 'border-transparent bg-[#191D27] hover:border-[#555D6E] hover:bg-[#202633]'
+                          ? 'border-transparent bg-[#2b2c24]'
+                          : 'border-transparent bg-[#2b2c24] hover:border-[#3b3c32] hover:bg-[#34352c]'
                     }`}
                   >
                     {agent.displayIcon ? (
@@ -157,7 +157,7 @@ export function AgentPicker({
                       {isUnavailable ? 'TAKEN' : agent.displayName}
                     </span>
                     {isSelected && (
-                      <span className="absolute right-1 top-1 rounded-full bg-[#FF4655] p-0.5 text-white">
+                      <span className="absolute right-1 top-1 rounded-full bg-[#617143] p-0.5 text-white">
                         <Check className="h-2.5 w-2.5" />
                       </span>
                     )}

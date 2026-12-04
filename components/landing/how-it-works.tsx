@@ -12,9 +12,9 @@ export function HowItWorks() {
     <section id="how-it-works" className="py-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14">
-          <div className="text-[11px] font-tactical text-[#A855F7] tracking-widest uppercase mb-3">Process</div>
-          <h2 className="text-3xl md:text-4xl font-display font-black text-white uppercase tracking-wider">
-            How It Works
+          <div className="mb-3 text-sm font-medium text-[#bac795]">From room to round plan</div>
+          <h2 className="font-display text-3xl font-medium text-[#ece8dc] md:text-4xl">
+            Four steps to a shared strategy
           </h2>
         </div>
 
@@ -22,12 +22,12 @@ export function HowItWorks() {
           {STEPS.map((step, index) => (
             <div key={step.num} className="relative">
               {index < STEPS.length - 1 && (
-                <div className="hidden lg:block absolute top-6 left-full w-full h-px bg-gradient-to-r from-[#292E3A] to-transparent z-0" />
+              <div className="hidden lg:block absolute top-6 left-full z-0 h-px w-full bg-[#3b3c32]" />
               )}
-              <div className="bg-[#191D27] border border-[#292E3A] rounded-xl p-5 relative z-10">
-                <div className="text-3xl font-display font-black text-[#FF4655]/30 mb-3">{step.num}</div>
-                <h3 className="font-display font-bold text-white text-base mb-1.5">{step.title}</h3>
-                <p className="text-sm text-[#9298A5] leading-relaxed">{step.desc}</p>
+              <div className="relative z-10 rounded-xl border border-[#3b3c32] bg-[#22231d] p-5">
+                <div className="mb-3 font-tactical text-sm tabular-nums text-[#bac795]">{step.num}</div>
+                <h3 className="mb-2 font-display text-base font-medium text-[#ece8dc]">{step.title}</h3>
+                <p className="text-sm leading-6 text-[#b8b3a5]">{step.desc}</p>
               </div>
             </div>
           ))}

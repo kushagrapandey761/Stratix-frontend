@@ -1,68 +1,39 @@
 'use client';
 
-import { ArrowRight, Layers, Map, Play, Plus, Share2, Target } from 'lucide-react';
+import Image from 'next/image';
+import { Map, Plus } from 'lucide-react';
+import heroImage from '../../app/assets/images/Hero image.png';
 
 export function Hero({ onCreateClick }: { onCreateClick: () => void }) {
   return (
-    <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: 'linear-gradient(#FF4655 1px, transparent 1px), linear-gradient(90deg, #FF4655 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[#FF4655]/5 blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] rounded-full bg-[#A855F7]/5 blur-[80px] pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-6 py-24 w-full">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 bg-[#FF4655]/10 border border-[#FF4655]/20 rounded-full px-3 py-1.5 mb-6">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF4655] animate-pulse" />
-            <span className="text-[11px] font-tactical text-[#FF4655] tracking-widest uppercase">
-              Competitive Strategy Platform
-            </span>
+    <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl px-6 py-16 md:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="max-w-xl">
+            <p className="mb-5 text-sm font-medium text-[#bac795]">Valorant strategy rooms</p>
+            <h1 className="font-display text-5xl font-medium leading-[1.04] text-[#ece8dc] md:text-6xl">Plan the play<br />before the round</h1>
+            <p className="mt-6 max-w-lg text-base leading-7 text-[#b8b3a5]">Mark routes, assign agents, and build a shared plan on the map with your team in real time.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button onClick={onCreateClick} className="flex h-12 items-center gap-2 rounded-lg bg-[#617143] px-5 font-display font-medium text-white transition-colors hover:bg-[#52613a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bac795]"><Plus className="h-4 w-4" />Create a room</button>
+              <a href="#how-it-works" className="flex h-12 items-center rounded-lg border border-[#3b3c32] px-5 font-display text-[#b8b3a5] transition-colors hover:border-[#525447] hover:text-[#ece8dc]">See how it works</a>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#3b3c32] pt-6">
+              {[{ value: '12', label: 'Maps' }, { value: '5v5', label: 'Team setup' }, { value: 'Live', label: 'Shared planning' }].map((stat) => <div key={stat.label}><div className="font-display text-xl font-medium tabular-nums text-[#ece8dc]">{stat.value}</div><div className="mt-1 text-xs text-[#b8b3a5]">{stat.label}</div></div>)}
+            </div>
           </div>
-
-          <h1 className="font-display font-black text-white leading-[1.05] mb-6">
-            <span className="text-5xl md:text-7xl block">Your Team.</span>
-            <span className="text-5xl md:text-7xl block">Your Strategy.</span>
-            <span className="text-5xl md:text-7xl block text-[#FF4655]">Your Victory.</span>
-          </h1>
-
-          <p className="text-base md:text-lg text-[#9298A5] leading-relaxed mb-10 max-w-xl font-body">
-            Plan, draw, and execute Valorant strategies with your team in real time. Create a private room, pick your map,
-            and start building winning plays together.
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={onCreateClick}
-              className="flex items-center gap-2 bg-[#FF4655] hover:bg-[#e03545] text-white font-display font-bold px-6 py-3.5 rounded-lg transition-all hover:shadow-[0_0_20px_rgba(255,70,85,0.4)] active:scale-95"
-            >
-              <Plus className="w-4 h-4" />
-              Create a Room
-            </button>
-            <a
-              href="#how-it-works"
-              className="flex items-center gap-2 border border-[#292E3A] hover:border-[#9298A5] text-[#9298A5] hover:text-white font-display font-semibold px-6 py-3.5 rounded-lg transition-all"
-            >
-              <Play className="w-4 h-4" />
-              Explore Features
-            </a>
-          </div>
-
-          <div className="flex flex-wrap gap-8 mt-12 pt-8 border-t border-[#292E3A]">
-            {[
-              { value: '12', label: 'Official Maps' },
-              { value: '5v5', label: 'Team Support' },
-              { value: '∞', label: 'Strategies' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl font-display font-black text-white">{stat.value}</div>
-                <div className="text-xs font-tactical text-[#9298A5] tracking-wider uppercase mt-0.5">{stat.label}</div>
-              </div>
-            ))}
+          <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#171719] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.3)]">
+            <div className="flex items-center justify-between border-b border-white/10 px-3 pb-3"><div className="flex items-center gap-2 text-sm font-medium text-white"><Map className="h-4 w-4 text-[#bac795]" />Ascent - A site execute</div><span className="text-xs text-[#9298A5]">Team plan</span></div>
+            <div className="relative mt-3 aspect-[1.3] overflow-hidden rounded-xl border border-white/5 bg-[#20211f]">
+              <Image
+                src={heroImage}
+                alt="Stratix tactical planning room showing the Ascent map"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex items-center justify-between px-3 pt-3 text-xs text-[#9298A5]"><span>Round plan</span><span>Shared with your room</span></div>
           </div>
         </div>
       </div>

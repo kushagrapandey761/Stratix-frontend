@@ -24,15 +24,15 @@ export function SupportedMaps() {
   }, []);
 
   return (
-    <section id="maps" className="py-24 bg-[#141720]/50">
+    <section id="maps" className="bg-[#2b2c24] py-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14">
-          <div className="text-[11px] font-tactical text-[#FF4655] tracking-widest uppercase mb-3">Map Database</div>
-          <h2 className="text-3xl md:text-4xl font-display font-black text-white uppercase tracking-wider">
-            All 12 Maps Supported
+          <div className="mb-3 text-sm font-medium text-[#bac795]">Choose a battleground</div>
+          <h2 className="font-display text-3xl font-medium text-[#ece8dc] md:text-4xl">
+            Maps in the rotation
           </h2>
-          <p className="text-sm text-[#9298A5] mt-3 max-w-xl mx-auto">
-            High-fidelity minimaps for every competitive map in the current pool.
+          <p className="mt-3 mx-auto max-w-xl text-sm text-[#b8b3a5]">
+            Open a map in your room and plan the round with your team.
           </p>
         </div>
 
@@ -40,27 +40,27 @@ export function SupportedMaps() {
           {maps.map((map) => (
             <div
               key={map.uuid}
-              className="relative group overflow-hidden rounded-lg aspect-square bg-[#191D27] border border-[#292E3A] hover:border-[#FF4655]/50 transition-all cursor-pointer"
+              className="group relative aspect-square cursor-pointer overflow-hidden rounded-xl border border-[#3b3c32] bg-[#22231d] transition-colors hover:border-[#525447]"
             >
               <Image
                 width={400}
                 height={400}
                 src={map.splash || map.displayIcon}
                 alt={map.displayName}
-                className="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-300"
+                className="h-full w-full object-cover opacity-65 transition-opacity duration-200 group-hover:opacity-90"
                 onError={(event) => {
                   (event.currentTarget as HTMLImageElement).style.display = 'none';
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-2 left-2 right-2">
-                <div className="text-xs font-display font-bold text-white uppercase tracking-wider">{map.displayName}</div>
+                <div className="text-sm font-display font-medium text-white">{map.displayName}</div>
               </div>
             </div>
           ))}
         </div>
 
-        {error && <p role="alert" className="text-center text-xs text-[#FF4655] mt-6 font-tactical">{error}</p>}
+        {error && <p role="alert" className="mt-6 text-center text-xs text-[#bac795]">{error}</p>}
       </div>
     </section>
   );
