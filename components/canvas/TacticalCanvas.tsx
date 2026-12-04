@@ -24,8 +24,7 @@ import {
   TextElement,
 } from '../../types/canvas';
 import type { IValorantMap } from '../landing/supported-maps/IMapsResponse';
-import { CanvasToolbar } from './CanvasToolbar';
-import { DrawingSettingsPanel } from './DrawingSettingsPanel';
+import { CanvasToolsPanel } from './CanvasToolsPanel';
 import { CanvasControls } from './CanvasControls';
 import { BottomMapSelector } from './BottomMapSelector';
 import { RemoteCursor } from './RemoteCursor';
@@ -749,8 +748,7 @@ export default function TacticalCanvas({
           height: MAP_HEIGHT,
         }}
       >
-        {/* Subtle radial map glow */}
-        <div className="absolute inset-0 bg-[#121620] rounded-2xl border border-[#292E3A]/80 shadow-[0_0_60px_rgba(0,0,0,0.8)] overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
           {/* Valorant Top-Down Minimap (Always loads natively with 0 CORS issues) */}
           <img
             src={currentMap.displayIcon}
@@ -808,11 +806,10 @@ export default function TacticalCanvas({
         elementsCount={elements.length}
       />
 
-      {/* ── Layer 2: Left Vertical Tool Strip ── */}
-      <CanvasToolbar currentTool={currentTool} onSelectTool={setCurrentTool} />
-
-      {/* ── Layer 3: Drawing Settings Panel (Color & Width) ── */}
-      <DrawingSettingsPanel
+      {/* ── Layer 2: Collapsible Tools & Drawing Settings ── */}
+      <CanvasToolsPanel
+        currentTool={currentTool}
+        onSelectTool={setCurrentTool}
         currentColor={currentColor}
         onSelectColor={setCurrentColor}
         strokeWidth={strokeWidth}

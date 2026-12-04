@@ -87,12 +87,7 @@ const TOOLS: ToolDefinition[] = [
 
 export function CanvasToolbar({ currentTool, onSelectTool }: CanvasToolbarProps) {
   return (
-    <aside className="absolute left-4 top-20 z-30 grid grid-cols-2 content-start items-center gap-1.5 rounded-xl border border-[#3b3c32] bg-[#22231d] p-1.5 shadow-lg shadow-[#343025]/10">
-      <div className="col-span-2 w-full border-b border-[#3b3c32] px-1 py-1 text-center text-[10px] font-tactical text-[#b8b3a5]">
-        TOOLS
-      </div>
-
-      <div className="col-span-2 grid grid-cols-2 gap-1">
+    <div className="grid w-full grid-cols-2 justify-items-center gap-y-1">
         {TOOLS.map((tool) => {
           const Icon = tool.icon;
           const isActive = currentTool === tool.id;
@@ -102,7 +97,7 @@ export function CanvasToolbar({ currentTool, onSelectTool }: CanvasToolbarProps)
               key={tool.id}
               onClick={() => onSelectTool(tool.id)}
               title={`${tool.label} (${tool.hotkey}) - ${tool.description}`}
-              className={`relative group w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
+              className={`relative group flex h-9 w-9 items-center justify-center rounded-lg transition-all ${
                 isActive
                   ? 'bg-[#617143] text-white'
                   : 'text-[#b8b3a5] hover:bg-[#2b2c24] hover:text-[#ece8dc]'
@@ -120,7 +115,6 @@ export function CanvasToolbar({ currentTool, onSelectTool }: CanvasToolbarProps)
             </button>
           );
         })}
-      </div>
-    </aside>
+    </div>
   );
 }

@@ -101,82 +101,90 @@ export function DrawingSettingsPanel({
   const markerRadius = saturation * 50;
 
   return (
-    <div className="absolute left-4 top-[380px] z-30 flex w-40 flex-col items-center gap-2 rounded-xl border border-[#3b3c32] bg-[#22231d] p-2 shadow-lg shadow-[#343025]/10">
+    <div className="flex w-full flex-col items-center gap-2">
       {/* Stroke width selector */}
-      <div className="text-center text-[10px] font-tactical text-[#b8b3a5]">
-        SIZE
-      </div>
-      <div className="grid w-full grid-cols-4 gap-1 border-b border-[#3b3c32] pb-2">
-        {STROKE_WIDTHS.map((width) => (
-          <button
-            key={width}
-            onClick={() => onSelectStrokeWidth(width)}
-            title={`Stroke width: ${width}px`}
-            className={`h-6 rounded flex items-center justify-center transition-all ${
-              strokeWidth === width
-              ? 'bg-[#617143] text-white font-medium'
-              : 'bg-[#2b2c24] text-[#b8b3a5] hover:text-[#ece8dc]'
-            }`}
-          >
-            <span className="text-[10px] font-tactical">{width}</span>
-          </button>
-        ))}
+      <div className="w-full border-b border-[#3b3c32] pb-2">
+        <div className="mb-2 px-1 text-center text-[10px] font-tactical text-[#b8b3a5]">SIZE</div>
+        <div
+          id="stroke-width-options"
+          className="grid w-full grid-cols-4 gap-1"
+        >
+          {STROKE_WIDTHS.map((width) => (
+            <button
+              key={width}
+              onClick={() => onSelectStrokeWidth(width)}
+              title={`Stroke width: ${width}px`}
+              className={`flex h-6 items-center justify-center rounded transition-all ${
+                strokeWidth === width
+                  ? 'bg-[#617143] font-medium text-white'
+                  : 'bg-[#2b2c24] text-[#b8b3a5] hover:text-[#ece8dc]'
+              }`}
+            >
+              <span className="text-[10px] font-tactical">{width}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="text-center text-[10px] font-tactical text-[#b8b3a5]">
-        COLOR WHEEL
+      <div className="w-full">
+        <div className="px-1 text-center text-[10px] font-tactical text-[#b8b3a5]">COLOR</div>
+        <div
+          id="color-wheel-controls"
+          className="mt-2 flex flex-col items-center gap-2"
+        >
+          <div
+            ref={wheelRef}
+            role="group"
+            tabIndex={0}
+            aria-label={`Color wheel, selected ${currentColor}. Use arrow keys to adjust.`}
+            onKeyDown={handleWheelKeyDown}
+            onPointerDown={(event) => {
+              event.preventDefault();
+              isPickingColor.current = true;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              selectWheelColor(event.clientX, event.clientY);
+            }}
+            onPointerMove={(event) => {
+              if (isPickingColor.current) selectWheelColor(event.clientX, event.clientY);
+            }}
+            onPointerUp={() => {
+              isPickingColor.current = false;
+            }}
+            onPointerCancel={() => {
+              isPickingColor.current = false;
+            }}
+            className="relative h-28 w-28 cursor-crosshair touch-none rounded-full border border-[#3b3c32] shadow-inner outline-none focus-visible:ring-2 focus-visible:ring-[#617143]"
+            style={{
+              background:
+                'radial-gradient(circle, #fff 0%, transparent 72%), conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)',
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.65)]"
+              style={{
+                left: `${50 + Math.cos(markerAngle) * markerRadius}%`,
+                top: `${50 + Math.sin(markerAngle) * markerRadius}%`,
+                backgroundColor: currentColor,
+              }}
+            />
+          </div>
+          <label className="flex w-full items-center gap-2 text-[9px] font-tactical text-[#9298A5]">
+            <span>BRIGHTNESS</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={Math.round(brightness * 100)}
+              onChange={(event) =>
+                onSelectColor(hsvToHex(hue, saturation, Number(event.currentTarget.value) / 100))
+              }
+              aria-label="Color brightness"
+              className="min-w-0 flex-1 accent-[#617143]"
+            />
+          </label>
+        </div>
       </div>
-      <div
-        ref={wheelRef}
-        role="group"
-        tabIndex={0}
-        aria-label={`Color wheel, selected ${currentColor}. Use arrow keys to adjust.`}
-        onKeyDown={handleWheelKeyDown}
-        onPointerDown={(event) => {
-          event.preventDefault();
-          isPickingColor.current = true;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          selectWheelColor(event.clientX, event.clientY);
-        }}
-        onPointerMove={(event) => {
-          if (isPickingColor.current) selectWheelColor(event.clientX, event.clientY);
-        }}
-        onPointerUp={() => {
-          isPickingColor.current = false;
-        }}
-        onPointerCancel={() => {
-          isPickingColor.current = false;
-        }}
-        className="relative h-28 w-28 cursor-crosshair rounded-full border border-[#3b3c32] shadow-inner outline-none focus-visible:ring-2 focus-visible:ring-[#617143] touch-none"
-        style={{
-          background:
-            'radial-gradient(circle, #fff 0%, transparent 72%), conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)',
-        }}
-      >
-        <span
-          aria-hidden="true"
-          className="absolute w-4 h-4 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.65)] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{
-            left: `${50 + Math.cos(markerAngle) * markerRadius}%`,
-            top: `${50 + Math.sin(markerAngle) * markerRadius}%`,
-            backgroundColor: currentColor,
-          }}
-        />
-      </div>
-      <label className="w-full flex items-center gap-2 text-[9px] font-tactical text-[#9298A5]">
-        <span>BRIGHTNESS</span>
-        <input
-          type="range"
-          min="0"
-          max="100"
-          value={Math.round(brightness * 100)}
-          onChange={(event) =>
-            onSelectColor(hsvToHex(hue, saturation, Number(event.currentTarget.value) / 100))
-          }
-          aria-label="Color brightness"
-          className="min-w-0 flex-1 accent-[#617143]"
-        />
-      </label>
     </div>
   );
 }
