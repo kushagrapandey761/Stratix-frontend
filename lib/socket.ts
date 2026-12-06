@@ -82,8 +82,8 @@ export interface ClientToServerEvents {
   drawing_live: (data: { roomId: string; element: CanvasElement | null }) => void;
   element_commit: (data: { roomId: string; element: CanvasElement }) => void;
   element_delete: (data: { roomId: string; elementId: string }) => void;
-  canvas_clear: (data: { roomId: string }) => void;
-  canvas_sync: (data: { roomId: string; elements: CanvasElement[] }) => void;
+  canvas_clear: (data: { roomId: string; mapId: string }) => void;
+  canvas_sync: (data: { roomId: string; mapId: string; elements: CanvasElement[] }) => void;
 
   // WebRTC Voice Signaling & Status
   webrtc_signal: (data: { to: string; signal: any }) => void;
@@ -106,8 +106,8 @@ export interface ServerToClientEvents {
   drawing_live: (data: { userId: string; element: CanvasElement | null }) => void;
   element_commit: (data: { userId: string; element: CanvasElement }) => void;
   element_delete: (data: { elementId: string }) => void;
-  canvas_clear: () => void;
-  canvas_sync: (data: { elements: CanvasElement[] }) => void;
+  canvas_clear: (data: { mapId: string }) => void;
+  canvas_sync: (data: { mapId: string; elements: CanvasElement[] }) => void;
 
   // WebRTC Voice Signaling & Status
   webrtc_signal: (data: { from: string; signal: any }) => void;

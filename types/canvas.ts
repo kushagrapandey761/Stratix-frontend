@@ -11,6 +11,7 @@ export type TacticalColor =
 
 export interface BaseElement {
   id: string;
+  mapId: string;
   type: 'draw' | 'line' | 'arrow' | 'circle' | 'ping' | 'text';
   color: string;
   strokeWidth: number;

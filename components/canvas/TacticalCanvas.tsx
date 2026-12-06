@@ -79,6 +79,21 @@ function shouldBroadcastLiveUpdate(lastEmittedAt: { current: number }) {
   return true;
 }
 
+function isElementOnMap(element: CanvasElement, mapId: string) {
+  return element.mapId.toLowerCase() === mapId.toLowerCase();
+}
+
+function replaceMapElements(
+  allElements: CanvasElement[],
+  mapId: string,
+  mapElements: CanvasElement[]
+) {
+  return [
+    ...allElements.filter((element) => !isElementOnMap(element, mapId)),
+    ...mapElements,
+  ];
+}
+
 export default function TacticalCanvas({
   currentMap,
   maps,
@@ -109,7 +124,17 @@ export default function TacticalCanvas({
   const [strokeWidth, setStrokeWidth] = useState<number>(4);
 
   // Canvas elements state + History for Undo/Redo
-  const [elements, setElements] = useState<CanvasElement[]>([]);
+  const [allElements, setAllElements] = useState<CanvasElement[]>([]);
+  const allElementsRef = useRef<CanvasElement[]>([]);
+  const updateAllElements = useCallback(
+    (update: (previous: CanvasElement[]) => CanvasElement[]) => {
+      const nextElements = update(allElementsRef.current);
+      allElementsRef.current = nextElements;
+      setAllElements(nextElements);
+    },
+    []
+  );
+  const elements = allElements.filter((element) => isElementOnMap(element, currentMap.uuid));
   const [history, setHistory] = useState<CanvasElement[][]>([[]]);
   const [historyStep, setHistoryStep] = useState<number>(0);
 
@@ -141,11 +166,27 @@ export default function TacticalCanvas({
 
   useEffect(() => {
     if (!initialElements) return;
-    setElements(initialElements);
-    setHistory([initialElements]);
+    const mapElements = initialElements.filter((element) =>
+      isElementOnMap(element, currentMap.uuid)
+    );
+    updateAllElements(() => initialElements);
+    setHistory([mapElements]);
     setHistoryStep(0);
     setRemoteActiveElements({});
-  }, [initialElements]);
+    setSelectedId(null);
+    setActiveElement(null);
+  }, [initialElements, updateAllElements]);
+
+  useEffect(() => {
+    const mapElements = allElementsRef.current.filter((element) =>
+      isElementOnMap(element, currentMap.uuid)
+    );
+    setHistory([mapElements]);
+    setHistoryStep(0);
+    setRemoteActiveElements({});
+    setSelectedId(null);
+    setActiveElement(null);
+  }, [currentMap.uuid]);
 
   const broadcastElementCommit = (element: CanvasElement) => {
     if (!roomId) return;
@@ -226,7 +267,7 @@ export default function TacticalCanvas({
         return copy;
       });
 
-      setElements((prev) => {
+      updateAllElements((prev) => {
         const exists = prev.some((e) => e.id === data.element.id);
         if (exists) {
           return prev.map((e) => (e.id === data.element.id ? data.element : e));
@@ -236,16 +277,18 @@ export default function TacticalCanvas({
     };
 
     const onElementDelete = (data: { elementId: string }) => {
-      setElements((prev) => prev.filter((e) => e.id !== data.elementId));
+      updateAllElements((prev) => prev.filter((e) => e.id !== data.elementId));
     };
 
-    const onCanvasClear = () => {
-      setElements([]);
+    const onCanvasClear = (data: { mapId: string }) => {
+      updateAllElements((prev) =>
+        prev.filter((element) => !isElementOnMap(element, data.mapId))
+      );
       setRemoteActiveElements({});
     };
 
-    const onCanvasSync = (data: { elements: CanvasElement[] }) => {
-      setElements(data.elements);
+    const onCanvasSync = (data: { mapId: string; elements: CanvasElement[] }) => {
+      updateAllElements((prev) => replaceMapElements(prev, data.mapId, data.elements));
       setRemoteActiveElements({});
     };
 
@@ -269,7 +312,7 @@ export default function TacticalCanvas({
         socket.emit('cursor_leave', { roomId });
       }
     };
-  }, [roomId]);
+  }, [roomId, updateAllElements]);
 
   // Synchronize transformer when selection changes
   useEffect(() => {
@@ -289,13 +332,14 @@ export default function TacticalCanvas({
   // Commit changes to history
   const commitElements = useCallback(
     (newElements: CanvasElement[]) => {
-      setElements(newElements);
+      const nextAllElements = replaceMapElements(allElements, currentMap.uuid, newElements);
+      updateAllElements(() => nextAllElements);
       const nextHistory = history.slice(0, historyStep + 1);
       setHistory([...nextHistory, newElements]);
       setHistoryStep(nextHistory.length);
-      onElementsChange?.(newElements);
+      onElementsChange?.(nextAllElements);
     },
-    [history, historyStep, onElementsChange]
+    [allElements, currentMap.uuid, history, historyStep, onElementsChange, updateAllElements]
   );
 
   // Undo / Redo handlers
@@ -304,37 +348,47 @@ export default function TacticalCanvas({
       const prevStep = historyStep - 1;
       const nextElements = history[prevStep];
       setHistoryStep(prevStep);
-      setElements(nextElements);
+      const nextAllElements = replaceMapElements(allElements, currentMap.uuid, nextElements);
+      updateAllElements(() => nextAllElements);
       setSelectedId(null);
-      onElementsChange?.(nextElements);
+      onElementsChange?.(nextAllElements);
       if (roomId) {
-        getSocket().emit('canvas_sync', { roomId, elements: nextElements });
+        getSocket().emit('canvas_sync', {
+          roomId,
+          mapId: currentMap.uuid,
+          elements: nextElements,
+        });
       }
     }
-  }, [history, historyStep, onElementsChange, roomId]);
+  }, [allElements, currentMap.uuid, history, historyStep, onElementsChange, roomId, updateAllElements]);
 
   const handleRedo = useCallback(() => {
     if (historyStep < history.length - 1) {
       const nextStep = historyStep + 1;
       const nextElements = history[nextStep];
       setHistoryStep(nextStep);
-      setElements(nextElements);
+      const nextAllElements = replaceMapElements(allElements, currentMap.uuid, nextElements);
+      updateAllElements(() => nextAllElements);
       setSelectedId(null);
-      onElementsChange?.(nextElements);
+      onElementsChange?.(nextAllElements);
       if (roomId) {
-        getSocket().emit('canvas_sync', { roomId, elements: nextElements });
+        getSocket().emit('canvas_sync', {
+          roomId,
+          mapId: currentMap.uuid,
+          elements: nextElements,
+        });
       }
     }
-  }, [history, historyStep, onElementsChange, roomId]);
+  }, [allElements, currentMap.uuid, history, historyStep, onElementsChange, roomId, updateAllElements]);
 
   const handleClear = useCallback(() => {
     commitElements([]);
     setSelectedId(null);
     if (roomId) {
       const socket = getSocket();
-      socket.emit('canvas_clear', { roomId });
+      socket.emit('canvas_clear', { roomId, mapId: currentMap.uuid });
     }
-  }, [commitElements, roomId]);
+  }, [commitElements, currentMap.uuid, roomId]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -488,6 +542,7 @@ export default function TacticalCanvas({
     if (currentTool === 'draw') {
       const newDraw: DrawElement = {
         id: newId,
+        mapId: currentMap.uuid,
         type: 'draw',
         color: currentColor,
         strokeWidth,
@@ -497,6 +552,7 @@ export default function TacticalCanvas({
     } else if (currentTool === 'line') {
       const newLine: LineElement = {
         id: newId,
+        mapId: currentMap.uuid,
         type: 'line',
         color: currentColor,
         strokeWidth,
@@ -506,6 +562,7 @@ export default function TacticalCanvas({
     } else if (currentTool === 'arrow') {
       const newArrow: ArrowElement = {
         id: newId,
+        mapId: currentMap.uuid,
         type: 'arrow',
         color: currentColor,
         strokeWidth,
@@ -517,6 +574,7 @@ export default function TacticalCanvas({
     } else if (currentTool === 'circle') {
       const newCircle: FilledCircleElement = {
         id: newId,
+        mapId: currentMap.uuid,
         type: 'circle',
         color: currentColor,
         strokeWidth,
@@ -529,6 +587,7 @@ export default function TacticalCanvas({
       const pingLabel = prompt('Ping Callout (e.g. Spike, Enemy, Smoke):', '') || '';
       const newPing: PingElement = {
         id: newId,
+        mapId: currentMap.uuid,
         type: 'ping',
         color: currentColor,
         strokeWidth,
@@ -543,6 +602,7 @@ export default function TacticalCanvas({
       if (content && content.trim()) {
         const newText: TextElement = {
           id: newId,
+          mapId: currentMap.uuid,
           type: 'text',
           color: currentColor,
           strokeWidth,
@@ -1066,7 +1126,9 @@ export default function TacticalCanvas({
             return null;
           })}
 
-          {Object.entries(remoteActiveElements).map(([userId, el]) => {
+          {Object.entries(remoteActiveElements)
+            .filter(([, element]) => isElementOnMap(element, currentMap.uuid))
+            .map(([userId, el]) => {
             if (el.type === 'draw') {
               return (
                 <Line
@@ -1190,7 +1252,7 @@ export default function TacticalCanvas({
               );
             }
             return null;
-          })}
+            })}
 
           {/* Active drawing preview */}
           {activeElement && (
