@@ -51,6 +51,7 @@ interface RemoteCursorData {
 const MAP_WIDTH = 1000;
 const MAP_HEIGHT = 1000;
 
+// Load agent portraits as native images so they can be drawn inside Konva nodes.
 function AgentPingImage({ src }: { src: string }) {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
 
@@ -72,6 +73,7 @@ function AgentPingImage({ src }: { src: string }) {
   return image ? <KonvaImage image={image} x={-13} y={-13} width={26} height={26} /> : null;
 }
 
+// Limit frequent live-preview socket events while always allowing the final commit.
 function shouldBroadcastLiveUpdate(lastEmittedAt: { current: number }) {
   const now = Date.now();
   if (now - lastEmittedAt.current <= 35) return false;
@@ -79,17 +81,37 @@ function shouldBroadcastLiveUpdate(lastEmittedAt: { current: number }) {
   return true;
 }
 
-function isElementOnMap(element: CanvasElement, mapId: string) {
-  return element.mapId.toLowerCase() === mapId.toLowerCase();
+// Normalize legacy map names such as "Ascent" to compare them with display names.
+function normalizeMapId(mapId: string) {
+  return mapId.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+// Rooms may store either a map UUID or its display name.
+function isMapIdForMap(mapId: string, map: IValorantMap) {
+  return (
+    mapId.toLowerCase() === map.uuid.toLowerCase() ||
+    normalizeMapId(mapId) === normalizeMapId(map.displayName)
+  );
+}
+
+// Match both canonical UUIDs and legacy display-name IDs when filtering elements.
+function isElementOnMap(element: CanvasElement, mapId: string, mapDisplayName?: string) {
+  return (
+    element.mapId.toLowerCase() === mapId.toLowerCase() ||
+    (mapDisplayName !== undefined &&
+      normalizeMapId(element.mapId) === normalizeMapId(mapDisplayName))
+  );
+}
+
+// Replace only one map's elements while retaining annotations belonging to other maps.
 function replaceMapElements(
   allElements: CanvasElement[],
   mapId: string,
-  mapElements: CanvasElement[]
+  mapElements: CanvasElement[],
+  mapDisplayName?: string
 ) {
   return [
-    ...allElements.filter((element) => !isElementOnMap(element, mapId)),
+    ...allElements.filter((element) => !isElementOnMap(element, mapId, mapDisplayName)),
     ...mapElements,
   ];
 }
@@ -128,13 +150,16 @@ export default function TacticalCanvas({
   const allElementsRef = useRef<CanvasElement[]>([]);
   const updateAllElements = useCallback(
     (update: (previous: CanvasElement[]) => CanvasElement[]) => {
+      // Keep socket callbacks reading the latest state without depending on render closures.
       const nextElements = update(allElementsRef.current);
       allElementsRef.current = nextElements;
       setAllElements(nextElements);
     },
     []
   );
-  const elements = allElements.filter((element) => isElementOnMap(element, currentMap.uuid));
+  const elements = allElements.filter((element) =>
+    isElementOnMap(element, currentMap.uuid, currentMap.displayName)
+  );
   const [history, setHistory] = useState<CanvasElement[][]>([[]]);
   const [historyStep, setHistoryStep] = useState<number>(0);
 
@@ -167,7 +192,7 @@ export default function TacticalCanvas({
   useEffect(() => {
     if (!initialElements) return;
     const mapElements = initialElements.filter((element) =>
-      isElementOnMap(element, currentMap.uuid)
+      isElementOnMap(element, currentMap.uuid, currentMap.displayName)
     );
     updateAllElements(() => initialElements);
     setHistory([mapElements]);
@@ -177,9 +202,10 @@ export default function TacticalCanvas({
     setActiveElement(null);
   }, [initialElements, updateAllElements]);
 
+  // Reset map-scoped history and transient UI when switching maps.
   useEffect(() => {
     const mapElements = allElementsRef.current.filter((element) =>
-      isElementOnMap(element, currentMap.uuid)
+      isElementOnMap(element, currentMap.uuid, currentMap.displayName)
     );
     setHistory([mapElements]);
     setHistoryStep(0);
@@ -190,6 +216,7 @@ export default function TacticalCanvas({
 
   const broadcastElementCommit = (element: CanvasElement) => {
     if (!roomId) return;
+    // Send the finalized element after it has been applied locally.
     getSocket().emit('element_commit', { roomId, element });
   };
 
@@ -209,7 +236,7 @@ export default function TacticalCanvas({
     }
   }, [dimensions, currentMap.uuid]);
 
-  // Listen for remote cursors from other teammates in the room
+  // Keep remote cursors, live drawing previews, and committed canvas elements in sync.
   useEffect(() => {
     if (!roomId) return;
     const socket = getSocket();
@@ -261,6 +288,7 @@ export default function TacticalCanvas({
     };
 
     const onElementCommit = (data: { userId: string; element: CanvasElement }) => {
+      // Remove the sender's live preview before storing the finalized element.
       setRemoteActiveElements((prev) => {
         const copy = { ...prev };
         delete copy[data.userId];
@@ -281,14 +309,30 @@ export default function TacticalCanvas({
     };
 
     const onCanvasClear = (data: { mapId: string }) => {
+      // Clear only the target map; display-name IDs are accepted for older room data.
       updateAllElements((prev) =>
-        prev.filter((element) => !isElementOnMap(element, data.mapId))
+        prev.filter(
+          (element) =>
+            !isElementOnMap(
+              element,
+              data.mapId,
+              isMapIdForMap(data.mapId, currentMap) ? currentMap.displayName : undefined
+            )
+        )
       );
       setRemoteActiveElements({});
     };
 
     const onCanvasSync = (data: { mapId: string; elements: CanvasElement[] }) => {
-      updateAllElements((prev) => replaceMapElements(prev, data.mapId, data.elements));
+      // Replace one map's synchronized snapshot without disturbing other maps.
+      updateAllElements((prev) =>
+        replaceMapElements(
+          prev,
+          data.mapId,
+          data.elements,
+          isMapIdForMap(data.mapId, currentMap) ? currentMap.displayName : undefined
+        )
+      );
       setRemoteActiveElements({});
     };
 
@@ -312,7 +356,7 @@ export default function TacticalCanvas({
         socket.emit('cursor_leave', { roomId });
       }
     };
-  }, [roomId, updateAllElements]);
+  }, [currentMap, roomId, updateAllElements]);
 
   // Synchronize transformer when selection changes
   useEffect(() => {
@@ -332,14 +376,27 @@ export default function TacticalCanvas({
   // Commit changes to history
   const commitElements = useCallback(
     (newElements: CanvasElement[]) => {
-      const nextAllElements = replaceMapElements(allElements, currentMap.uuid, newElements);
+      const nextAllElements = replaceMapElements(
+        allElements,
+        currentMap.uuid,
+        newElements,
+        currentMap.displayName
+      );
       updateAllElements(() => nextAllElements);
       const nextHistory = history.slice(0, historyStep + 1);
       setHistory([...nextHistory, newElements]);
       setHistoryStep(nextHistory.length);
       onElementsChange?.(nextAllElements);
     },
-    [allElements, currentMap.uuid, history, historyStep, onElementsChange, updateAllElements]
+    [
+      allElements,
+      currentMap.displayName,
+      currentMap.uuid,
+      history,
+      historyStep,
+      onElementsChange,
+      updateAllElements,
+    ]
   );
 
   // Undo / Redo handlers
@@ -348,7 +405,12 @@ export default function TacticalCanvas({
       const prevStep = historyStep - 1;
       const nextElements = history[prevStep];
       setHistoryStep(prevStep);
-      const nextAllElements = replaceMapElements(allElements, currentMap.uuid, nextElements);
+      const nextAllElements = replaceMapElements(
+        allElements,
+        currentMap.uuid,
+        nextElements,
+        currentMap.displayName
+      );
       updateAllElements(() => nextAllElements);
       setSelectedId(null);
       onElementsChange?.(nextAllElements);
@@ -360,14 +422,28 @@ export default function TacticalCanvas({
         });
       }
     }
-  }, [allElements, currentMap.uuid, history, historyStep, onElementsChange, roomId, updateAllElements]);
+  }, [
+    allElements,
+    currentMap.displayName,
+    currentMap.uuid,
+    history,
+    historyStep,
+    onElementsChange,
+    roomId,
+    updateAllElements,
+  ]);
 
   const handleRedo = useCallback(() => {
     if (historyStep < history.length - 1) {
       const nextStep = historyStep + 1;
       const nextElements = history[nextStep];
       setHistoryStep(nextStep);
-      const nextAllElements = replaceMapElements(allElements, currentMap.uuid, nextElements);
+      const nextAllElements = replaceMapElements(
+        allElements,
+        currentMap.uuid,
+        nextElements,
+        currentMap.displayName
+      );
       updateAllElements(() => nextAllElements);
       setSelectedId(null);
       onElementsChange?.(nextAllElements);
@@ -379,8 +455,18 @@ export default function TacticalCanvas({
         });
       }
     }
-  }, [allElements, currentMap.uuid, history, historyStep, onElementsChange, roomId, updateAllElements]);
+  }, [
+    allElements,
+    currentMap.displayName,
+    currentMap.uuid,
+    history,
+    historyStep,
+    onElementsChange,
+    roomId,
+    updateAllElements,
+  ]);
 
+  // Clear this map locally and synchronize the removal with room members.
   const handleClear = useCallback(() => {
     commitElements([]);
     setSelectedId(null);
@@ -494,6 +580,7 @@ export default function TacticalCanvas({
   };
 
   const eraseTarget = (target: Konva.Node | null) => {
+    // Konva events can target a child node, so walk upward to find its canvas element.
     let node = target;
     while (node && node !== stageRef.current) {
       const elementId = node.id();
@@ -693,6 +780,7 @@ export default function TacticalCanvas({
 
   const handleMouseLeave = () => {
     isErasingRef.current = false;
+    // Let collaborators remove this cursor when it leaves the canvas.
     if (roomId) {
       const socket = getSocket();
       socket.emit('cursor_leave', { roomId });
@@ -717,6 +805,7 @@ export default function TacticalCanvas({
     broadcastElementCommit(activeElement);
   };
 
+  // Read the node's final transform back into the persisted canvas element.
   const getTransformedElement = (
     element: CanvasElement,
     node: Konva.Node
@@ -732,6 +821,7 @@ export default function TacticalCanvas({
     const element = elements.find((el) => el.id === id);
     if (!element || !roomId) return;
 
+    // Broadcast a temporary preview during the drag; handleDragEnd persists the result.
     const socket = getSocket();
     if (shouldBroadcastLiveUpdate(lastCursorEmit)) {
       const pointerPos = getRelativePointerPosition();
@@ -746,6 +836,7 @@ export default function TacticalCanvas({
     const element = elements.find((el) => el.id === id);
     if (!element) return;
 
+    // Persist the final position after the temporary drag previews.
     const updatedElement = getTransformedElement(element, e.target);
     const updated = elements.map((el) => (el.id === id ? updatedElement : el));
 
@@ -757,6 +848,7 @@ export default function TacticalCanvas({
     const element = elements.find((el) => el.id === id);
     if (!element || !roomId || !shouldBroadcastLiveUpdate(lastDragLiveEmit)) return;
 
+    // Send rate-limited transform previews so collaborators see changes before release.
     getSocket().emit('drawing_live', {
       roomId,
       element: getTransformedElement(element, e.target),
@@ -767,6 +859,7 @@ export default function TacticalCanvas({
     const element = elements.find((el) => el.id === id);
     if (!element) return;
 
+    // Commit the final transform and replace the remote preview.
     const updatedElement = getTransformedElement(element, e.target);
     commitElements(elements.map((el) => (el.id === id ? updatedElement : el)));
     broadcastElementCommit(updatedElement);
@@ -1126,8 +1219,11 @@ export default function TacticalCanvas({
             return null;
           })}
 
+          {/* Render in-progress teammate work separately from committed elements. */}
           {Object.entries(remoteActiveElements)
-            .filter(([, element]) => isElementOnMap(element, currentMap.uuid))
+            .filter(([, element]) =>
+              isElementOnMap(element, currentMap.uuid, currentMap.displayName)
+            )
             .map(([userId, el]) => {
             if (el.type === 'draw') {
               return (
