@@ -21,6 +21,7 @@ import {
 import { getSocket, Room, RoomMember } from '../../../lib/socket';
 import { CallsignPrompt } from '@/components/room/callsign-prompt';
 import { AgentPicker } from '@/components/room/AgentPicker';
+import { AgentAbilityPicker } from '@/components/room/AgentAbilityPicker';
 import { RoomError } from '@/components/room/room-error';
 import { CanvasWrapper } from '@/components/canvas/CanvasWrapper';
 import { useVoiceChat } from '@/hooks/useVoiceChat';
@@ -29,7 +30,7 @@ import { BrandLogo } from '@/components/ui/brand-logo';
 import { fetchCompetitiveMaps } from '@/lib/valorant-maps';
 import { fetchPlayableAgents } from '@/lib/valorant-agents';
 import type { IValorantMap } from '@/components/landing/supported-maps/IMapsResponse';
-import type { IValorantAgent } from '@/lib/valorant-agents';
+import type { IValorantAgent, IValorantAgentAbility } from '@/lib/valorant-agents';
 
 const CALLSIGN_UPDATED_EVENT = 'stratix_callsign_updated';
 
@@ -60,6 +61,7 @@ export default function RoomPage() {
   const [agents, setAgents] = useState<IValorantAgent[]>([]);
   const [agentLoadError, setAgentLoadError] = useState<string | null>(null);
   const [agentSelectionError, setAgentSelectionError] = useState<string | null>(null);
+  const [abilityPingError, setAbilityPingError] = useState<string | null>(null);
   const lastMapPointer = useRef<{ x: number; y: number } | null>(null);
   const userName = useSyncExternalStore(subscribeToCallsign, getSavedCallsign, () => null);
   const [callsignInput, setCallsignInput] = useState('');
@@ -321,6 +323,40 @@ export default function RoomPage() {
     );
   };
 
+  const handleSelectAgentAbility = (ability: IValorantAgentAbility) => {
+    if (!isConnected || !currentAgent) return;
+
+    const position = lastMapPointer.current ?? { x: 500, y: 500 };
+    setAbilityPingError(null);
+    const socket = getSocket();
+    const timeoutId = window.setTimeout(() => {
+      setAbilityPingError('The room server did not confirm the ability ping. Please try again.');
+    }, 5000);
+
+    socket.emit(
+      'select_agent_ability',
+      {
+        roomId,
+        agentId: currentAgent.uuid,
+        abilitySlot: ability.slot,
+        abilityName: ability.displayName,
+        abilityIcon: ability.displayIcon,
+        x: position.x,
+        y: position.y,
+      },
+      (response) => {
+        window.clearTimeout(timeoutId);
+        if (!response.success) {
+          setAbilityPingError(response.error || 'Unable to place that ability ping.');
+          return;
+        }
+
+        setAbilityPingError(null);
+        addLog(`[>] You pinged ${ability.displayName} on the map.`);
+      }
+    );
+  };
+
   const handleCallsignSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const callsign = callsignInput.trim();
@@ -538,6 +574,27 @@ export default function RoomPage() {
                   selectionError={agentSelectionError}
                   onSelect={handleSelectAgent}
                 />
+                <div className="mt-3 border-t border-[#3b3c32] pt-3">
+                  <h3 className="mb-2 text-xs font-medium text-[#ece8dc]">
+                    Choose an ability to ping
+                  </h3>
+                  {currentAgent ? (
+                    <AgentAbilityPicker
+                      abilities={currentAgent.abilities}
+                      isConnected={isConnected}
+                      onSelect={handleSelectAgentAbility}
+                    />
+                  ) : (
+                    <p className="text-[10px] text-[#9298A5]">
+                      Select your agent first to view its abilities.
+                    </p>
+                  )}
+                  {abilityPingError && (
+                    <p role="alert" className="mt-2 text-[10px] text-[#FF7B85]">
+                      {abilityPingError}
+                    </p>
+                  )}
+                </div>
               </section>
             )}
 
@@ -623,32 +680,6 @@ export default function RoomPage() {
             })}
               </div>
 
-              {/* Tactical Legend Box */}
-              <div className="space-y-1 border-t border-[#3b3c32] bg-[#191a15] p-3 text-[10px] font-tactical">
-            <div className="mb-1 text-[#b8b3a5]">
-              Drawing colors
-            </div>
-            <div className="flex items-center gap-2 text-[#b8b3a5]">
-              <span className="w-2 h-2 rounded-full bg-[#FF4655]" />
-              <span>Red: Enemy / Execute</span>
-            </div>
-            <div className="flex items-center gap-2 text-[#b8b3a5]">
-              <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
-              <span>Green: Push / Rotates</span>
-            </div>
-            <div className="flex items-center gap-2 text-[#b8b3a5]">
-              <span className="w-2 h-2 rounded-full bg-[#3B82F6]" />
-              <span>Blue: Utility & Smokes</span>
-            </div>
-            <div className="flex items-center gap-2 text-[#b8b3a5]">
-              <span className="w-2 h-2 rounded-full bg-[#EAB308]" />
-              <span>Yellow: Hazard & Flash</span>
-            </div>
-            <div className="flex items-center gap-2 text-[#b8b3a5]">
-              <span className="w-2 h-2 rounded-full bg-[#A855F7]" />
-              <span>Purple: Fake & Alternate</span>
-            </div>
-              </div>
 
               {/* Activity / Sync Stream */}
               <div className="border-t border-[#3b3c32] bg-[#22231d] p-3">

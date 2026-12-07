@@ -1,7 +1,15 @@
+export interface IValorantAgentAbility {
+  slot: string;
+  displayName: string;
+  description: string;
+  displayIcon: string | null;
+}
+
 export interface IValorantAgent {
   uuid: string;
   displayName: string;
   displayIcon: string | null;
+  abilities: IValorantAgentAbility[];
 }
 
 interface IAgentsResponse {

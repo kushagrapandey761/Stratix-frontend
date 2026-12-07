@@ -1306,14 +1306,31 @@ export default function TacticalCanvas({
                   scaleX={el.scaleX ?? 1}
                   scaleY={el.scaleY ?? 1}
                 >
-                  <Circle radius={16} stroke={el.color} strokeWidth={1.5} opacity={0.4} />
-                  <Circle radius={10} stroke={el.color} strokeWidth={2} opacity={0.8} />
-                  <Circle radius={5} fill={el.color} shadowColor={el.color} shadowBlur={10} />
+                  {el.imageUrl ? (
+                    <>
+                      <Circle radius={15} fill="#10141D" />
+                      <Group
+                        clipFunc={(context) => {
+                          context.arc(0, 0, 13, 0, Math.PI * 2, false);
+                        }}
+                      >
+                        <AgentPingImage src={el.imageUrl} />
+                      </Group>
+                      <Circle radius={15} stroke={el.color} strokeWidth={2} />
+                      <Circle radius={18} stroke={el.color} strokeWidth={1} opacity={0.45} />
+                    </>
+                  ) : (
+                    <>
+                      <Circle radius={16} stroke={el.color} strokeWidth={1.5} opacity={0.4} />
+                      <Circle radius={10} stroke={el.color} strokeWidth={2} opacity={0.8} />
+                      <Circle radius={5} fill={el.color} shadowColor={el.color} shadowBlur={10} />
+                    </>
+                  )}
                   {el.label && (
                     <Text
                       text={el.label}
                       x={14}
-                      y={-8}
+                      y={el.imageUrl ? 14 : -8}
                       fontSize={11}
                       fontFamily="Space Grotesk, sans-serif"
                       fontStyle="bold"
